@@ -44,19 +44,12 @@
 <strong>誤答をできるだけ避け、誤答によって正答率が下がることを防ぐ</strong>ように取り組んでください。
 `;
 
-
   // =========================================================
-  // 3. HTML用の文字列処理
+  // 3. 表示する教示文のHTML
   // =========================================================
 
-  function escapeHtml(value) {
-    return String(value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
+  var instructionHtml = selectedInstruction.trim();
+  
 
 
   // =========================================================
@@ -71,9 +64,7 @@
     selectedInstruction = PREVENTION_INSTRUCTION_TEXT;
   }
 
-  var instructionHtml = escapeHtml(
-    selectedInstruction.trim()
-  ).replace(/\r?\n/g, "<br>");
+
 
 
   // =========================================================
