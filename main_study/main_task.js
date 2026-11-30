@@ -327,17 +327,36 @@
         margin-bottom: 10px;
       }
 
-      .calc-info-card {
-        margin: 0 0 18px 0;
-        padding: 17px 22px;
-        border: 1px solid #d0d0d0;
-        border-radius: 9px;
-        background: #f7f7f7;
-        text-align: left;
-        font-size: 16px;
-        line-height: 1.8;
-      }
+      /* =========================================
+   条件別の教示文カード
+   ========================================= */
 
+.calc-info-card {
+  /* カードの上下に余白を設ける */
+  margin: 28px 0 28px 0;
+
+  /* カード内の余白 */
+  padding: 21px 25px;
+
+  /* カードの外観 */
+  border: 1px solid #cbd8e3;
+  border-left: 4px solid #557b9c;
+  border-radius: 9px;
+  background: #f3f6fa;
+
+  /* 文字の表示 */
+  text-align: left;
+  font-size: 17px;
+  line-height: 1.9;
+
+  /* 控えめな影 */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* カード内の段落 */
+.calc-info-card p {
+  margin: 0;
+}
 
       /* =========================================
          計算式
