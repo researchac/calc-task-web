@@ -1,12 +1,10 @@
+
 (function () {
   "use strict";
 
   // =========================================================
   // 1. 実験条件の取得
   // =========================================================
-
-  // Qualtricsから受け取る値
-  // "promotion" または "prevention"
 
   var CONDITION = String(
     window.CALC_CONDITION || ""
@@ -38,33 +36,34 @@
 
   // 予防条件
 
-
   var PREVENTION_INSTRUCTION_TEXT = `
 これから行う計算課題では、回答の正誤をもとに正答率を算出します。<br>
 <strong>誤答をできるだけ避け、誤答によって正答率が下がることを防ぐ</strong>ように取り組んでください。
 `;
 
-  // =========================================================
-  // 3. 表示する教示文のHTML
-  // =========================================================
-
-  var instructionHtml = selectedInstruction.trim();
-  
-
 
   // =========================================================
-  // 4. 表示する教示文を選択
+  // 3. 条件に応じて教示文を選択
   // =========================================================
 
   var selectedInstruction;
 
   if (CONDITION === "promotion") {
+
     selectedInstruction = PROMOTION_INSTRUCTION_TEXT;
+
   } else {
+
     selectedInstruction = PREVENTION_INSTRUCTION_TEXT;
+
   }
 
 
+  // =========================================================
+  // 4. 表示する教示文のHTML
+  // =========================================================
+
+  var instructionHtml = selectedInstruction.trim();
 
 
   // =========================================================
