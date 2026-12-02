@@ -516,15 +516,32 @@
          未回答確認ダイアログ
          ========================================= */
 
-      .calc-dialog {
-        width: min(520px, calc(100% - 40px));
-        max-width: 520px;
-        padding: 25px;
-        border: 1px solid #999999;
-        border-radius: 12px;
-        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
-        text-align: center;
-      }
+     dialog.calc-dialog[open] {
+
+  /* 画面の上下左右中央に固定 */
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  transform: none !important;
+
+  /* ダイアログの大きさ */
+  width: min(520px, calc(100% - 40px));
+  max-width: 520px;
+  height: fit-content;
+  max-height: calc(100vh - 40px);
+  box-sizing: border-box;
+
+  /* デザイン */
+  padding: 25px;
+  background-color: #ffffff;
+  border: 1px solid #999999;
+  border-radius: 12px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+
+  text-align: center;
+  overflow-y: auto;
+
+}
 
       .calc-dialog::backdrop {
         background: rgba(0, 0, 0, 0.45);
