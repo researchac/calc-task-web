@@ -301,6 +301,57 @@
          ルール確認・教示文ページ
          ========================================= */
 
+     /* =========================================
+   条件別教示文ページの中央配置
+   ========================================= */
+
+#display_stage.calc-condition-active #jspsych-content {
+
+  display: flex !important;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  min-height: 100vh;
+
+  box-sizing: border-box;
+
+  padding: 24px 20px !important;
+
+  margin: 0 auto !important;
+
+}
+
+
+/* 教示文ボックス */
+
+#display_stage.calc-condition-active
+#jspsych-html-button-response-stimulus {
+
+  width: 100%;
+
+  text-align: center;
+
+}
+
+
+/* 課題開始ボタン */
+
+#display_stage.calc-condition-active
+#jspsych-html-button-response-btngroup {
+
+  display: flex;
+
+  justify-content: center;
+
+  width: 100%;
+
+  margin-top: 24px;
+
+}
       .calc-instruction {
         max-width: 760px;
         margin: 12px auto;
@@ -1506,21 +1557,51 @@
 
   var conditionInstructionTrial = {
 
-    type: HtmlButtonResponse,
+  type: HtmlButtonResponse,
 
-    stimulus: window.CALC_TASK_INSTRUCTION_HTML,
+  stimulus: window.CALC_TASK_INSTRUCTION_HTML,
 
-    choices: ["課題を開始する"],
+  choices: ["課題を開始する"],
 
-    data: {
+  data: {
 
-      task_phase: "condition_instruction",
+    task_phase: "condition_instruction",
 
-      condition: CONDITION
+    condition: CONDITION
+
+  },
+
+
+  // 教示文ページの表示時
+
+  on_load: function () {
+
+    var stage = document.getElementById("display_stage");
+
+    if (stage) {
+
+      stage.classList.add("calc-condition-active");
 
     }
 
-  };
+  },
+
+
+  // 教示文ページの終了時
+
+  on_finish: function () {
+
+    var stage = document.getElementById("display_stage");
+
+    if (stage) {
+
+      stage.classList.remove("calc-condition-active");
+
+    }
+
+  }
+
+};
 
 
   // =========================================================
