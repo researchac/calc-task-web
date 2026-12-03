@@ -365,13 +365,18 @@
 
       .calc-clear-area {
         display: flex;
-        justify-content: center;
-        margin: 14px 0 8px;
+        justify-content: flex-end;
+        align-items: center;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 620px;
+        margin: 24px auto 0;
+        padding: 0 8px;
       }
 
       .calc-clear-button {
-        min-height: 40px;
-        padding: 8px 20px;
+        min-height: 44px;
+        padding: 8px 16px;
         border: 1px solid #b8c3cd;
         border-radius: 6px;
         background: #ffffff;
@@ -379,6 +384,7 @@
         font-size: 14px;
         font-weight: 500;
         font-family: inherit;
+        white-space: nowrap;
         cursor: pointer;
         transition: background-color 0.15s ease;
       }
@@ -404,6 +410,34 @@
         cursor: default;
       }
 
+
+      /* クリアボタンと数式の間隔 */
+
+      #display_stage .calc-clear-area + .calc-equation {
+        margin-top: 14px;
+      }
+
+
+      /* クリアボタンのスマートフォン対応 */
+
+      @media screen and (max-width: 600px) {
+
+        .calc-clear-area {
+          margin-top: 18px;
+          padding: 0 4px;
+        }
+
+        .calc-clear-button {
+          min-height: 44px;
+          padding: 8px 12px;
+          font-size: 13px;
+        }
+
+        #display_stage .calc-clear-area + .calc-equation {
+          margin-top: 12px;
+        }
+
+      }
       /* =========================================
          スマートフォン対応
          ========================================= */
@@ -1288,58 +1322,75 @@
 
     });
 
-        // ---------------------------------------------------------
+    // ---------------------------------------------------------
     // 回答クリアボタン
     // ---------------------------------------------------------
 
-    var clearArea = document.createElement("div");
+    var clearArea =
+      document.createElement("div");
 
-    clearArea.className = "calc-clear-area";
+    clearArea.className =
+      "calc-clear-area";
 
-    var clearButton = document.createElement("button");
+
+    var clearButton =
+      document.createElement("button");
 
     clearButton.type = "button";
 
-    clearButton.className = "calc-clear-button";
+    clearButton.className =
+      "calc-clear-button";
 
-    clearButton.textContent = "回答をクリア";
+    clearButton.textContent =
+      "回答をクリア";
 
     clearButton.disabled = true;
+
 
     clearArea.appendChild(clearButton);
 
 
-    // 演算子一覧の下にボタンを配置
+    // ---------------------------------------------------------
+    // 数式の右上にクリアボタンを配置
+    // ---------------------------------------------------------
 
-    var operatorList = form.querySelector(
-      ".calc-operator-list"
+    var equation = form.querySelector(
+      ".calc-equation"
     );
 
-    if (operatorList) {
+    if (equation) {
 
-      operatorList.insertAdjacentElement(
-        "afterend",
+      equation.insertAdjacentElement(
+        "beforebegin",
         clearArea
       );
 
     }
 
 
+    // ---------------------------------------------------------
     // ボタンの有効・無効を更新
+    // ---------------------------------------------------------
 
     function updateClearButton() {
 
       clearButton.disabled =
-        countSelected(getSelectedOperators(form)) === 0;
+
+        countSelected(
+          getSelectedOperators(form)
+        ) === 0;
 
     }
 
 
+    // ---------------------------------------------------------
     // 演算子の変更を監視
+    // ---------------------------------------------------------
 
     ["op1", "op2", "op3"].forEach(function (name) {
 
-      var field = form.elements.namedItem(name);
+      var field =
+        form.elements.namedItem(name);
 
       if (field) {
 
@@ -1353,19 +1404,30 @@
     });
 
 
+    // ---------------------------------------------------------
     // クリアボタンを押したとき
+    // ---------------------------------------------------------
 
     clearButton.addEventListener("click", function () {
 
+
+      // ---------------------------------------------------------
       // 制限時間終了後は操作できない
+      // ---------------------------------------------------------
 
       if (mainTimeExpired) {
+
         return;
+
       }
 
+
       if (
+
         mainDeadline !== null &&
+
         Date.now() >= mainDeadline
+
       ) {
 
         forceFinishMainTask();
@@ -1375,34 +1437,52 @@
       }
 
 
+      // ---------------------------------------------------------
       // すべて未選択の場合は処理しない
+      // ---------------------------------------------------------
 
       if (
-        countSelected(getSelectedOperators(form)) === 0
+
+        countSelected(
+          getSelectedOperators(form)
+        ) === 0
+
       ) {
+
         return;
+
       }
 
 
+      // ---------------------------------------------------------
       // クリア履歴を記録
+      // ---------------------------------------------------------
 
       responseHistory.clearCount += 1;
 
       responseHistory.everSelected = true;
 
 
+      // ---------------------------------------------------------
       // 選択済みの演算子をすべて消去
+      // ---------------------------------------------------------
 
       ["op1", "op2", "op3"].forEach(function (name) {
 
-        var field = form.elements.namedItem(name);
+        var field =
+          form.elements.namedItem(name);
 
         if (field) {
 
           field.value = "";
 
           field.dispatchEvent(
-            new Event("change", { bubbles: true })
+
+            new Event(
+              "change",
+              { bubbles: true }
+            )
+
           );
 
         }
@@ -1410,17 +1490,23 @@
       });
 
 
+      // ---------------------------------------------------------
       // 最初の空欄を選択状態にする
+      // ---------------------------------------------------------
 
       selectedField = "op1";
 
 
+      // ---------------------------------------------------------
       // 画面上の演算子を更新
+      // ---------------------------------------------------------
 
       slots.forEach(updateSlotDisplay);
 
 
+      // ---------------------------------------------------------
       // 最初の空欄にフォーカス
+      // ---------------------------------------------------------
 
       if (slots[0]) {
 
@@ -1429,22 +1515,29 @@
       }
 
 
+      // ---------------------------------------------------------
       // 案内メッセージ
+      // ---------------------------------------------------------
 
       if (status) {
 
         status.textContent =
+
           "回答をクリアしました。演算子を選択してください。";
 
       }
 
 
+      // ---------------------------------------------------------
       // ボタンを無効化
+      // ---------------------------------------------------------
 
       updateClearButton();
 
     });
 
+
+    // 初期状態を反映
 
     updateClearButton();
 
