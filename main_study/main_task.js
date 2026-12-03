@@ -2823,6 +2823,7 @@
 };
 
 
+ 
   // =========================================================
   // 12. 本番問題1問分の作成
   // =========================================================
@@ -2832,6 +2833,10 @@
     var progressPercent =
       (order / TOTAL_MAIN_QUESTIONS) * 100;
 
+
+    // =====================================================
+    // 1. 問題上部の説明・進捗バー
+    // =====================================================
 
     var preamble = `
 
@@ -2868,9 +2873,10 @@
           空欄をクリックし、演算子一覧から演算子を選んでください。
           その後「次の問題へ」を押してください。<br>
 
-          分からない場合は、3つとも未選択のまま進むとスキップできます。<br>
+          分からない場合は、3つとも未選択のまま進むと
+          スキップできます。<br>
 
-          スキップ、または未選択の空欄がある状態で次の問題へ進むと、
+          スキップ、または未選択の空欄がある状態で進むと、
           確認画面が表示されます。
 
         </p>
@@ -2879,9 +2885,10 @@
 
     `;
 
-    // ------------------------------------------
-    // 問題ごとの回答操作履歴
-    // ------------------------------------------
+
+    // =====================================================
+    // 2. 問題ごとの回答操作履歴
+    // =====================================================
 
     var responseHistory = {
 
@@ -2898,8 +2905,36 @@
 
     var submitHandler = null;
 
+    var deadlineClickHandler = null;
+
     var mainFormForThisTrial = null;
 
+    var sameOperatorMessage = null;
+
+
+    // =====================================================
+    // 3. 制限時間の確認
+    // =====================================================
+
+    function deadlineReached() {
+
+      return (
+
+        mainTimeExpired ||
+
+        (
+          mainDeadline !== null &&
+          Date.now() >= mainDeadline
+        )
+
+      );
+
+    }
+
+
+    // =====================================================
+    // 4. 本番問題の設定
+    // =====================================================
 
     return {
 
@@ -2926,23 +2961,55 @@
           : "次の問題へ",
 
 
-      // -----------------------------------------------------
-      // 問題表示時
-      // -----------------------------------------------------
+      // ===================================================
+      // 5. 問題表示時の処理
+      // ===================================================
 
       on_load: function () {
 
-        var form = getFormFromCurrentTrial();
+
+        // -------------------------------------------------
+        // jsPsychの本番問題フォームを取得
+        // -------------------------------------------------
+
+        var stage =
+          document.getElementById("display_stage");
+
+        var form = stage
+          ? stage.querySelector(
+              "#jspsych-survey-html-form"
+            )
+          : null;
+
 
         if (!form) {
 
-          console.error(
+          throw new Error(
             "本番問題のフォームが見つかりません。"
           );
 
-          return;
-
         }
+
+
+        // 演算子入力欄の確認
+
+        var fieldNames = [
+          "op1",
+          "op2",
+          "op3"
+        ];
+
+        fieldNames.forEach(function (name) {
+
+          if (!form.elements.namedItem(name)) {
+
+            throw new Error(
+              "演算子入力欄が見つかりません：" + name
+            );
+
+          }
+
+        });
 
 
         mainFormForThisTrial = form;
@@ -2950,76 +3017,85 @@
         activeMainForm = form;
 
 
+        // -------------------------------------------------
+        // 演算子選択・クリアボタンの設定
+        // -------------------------------------------------
+
         var operatorPicker =
-          bindOperatorPicker(form, responseHistory);
+          bindOperatorPicker(
+            form,
+            responseHistory
+          );
 
 
-        // 最初の問題が表示された時点でタイマー開始
+        // -------------------------------------------------
+        // 制限時間終了後の回答操作を防止
+        // -------------------------------------------------
 
-        startMainTimer();
+        deadlineClickHandler = function (event) {
 
+          if (!deadlineReached()) {
+            return;
+          }
 
-        // タイマー処理が遅れていた場合
+          event.preventDefault();
 
-        if (
-          mainDeadline !== null &&
-          Date.now() >= mainDeadline
-        ) {
+          event.stopImmediatePropagation();
 
           forceFinishMainTask();
 
-          return;
-
-        }
+        };
 
 
-        // 同一演算子3つのエラーメッセージ
+        // 演算子の変更処理より先に時間を確認する
 
-        var sameOperatorMessage = null;
+        form.addEventListener(
 
+          "click",
 
-        ["op1", "op2", "op3"].forEach(
-          function (name) {
+          deadlineClickHandler,
 
-            form.elements.namedItem(name)
-              .addEventListener("change", function () {
+          true
 
-                if (sameOperatorMessage) {
-
-                  sameOperatorMessage.style.display = "none";
-
-                }
-
-              });
-
-          }
         );
 
 
-        // 送信前の確認処理
+        // -------------------------------------------------
+        // 演算子を変更した場合、エラー表示を消す
+        // -------------------------------------------------
+
+        fieldNames.forEach(function (name) {
+
+          var field =
+            form.elements.namedItem(name);
+
+          field.addEventListener(
+            "change",
+            function () {
+
+              if (sameOperatorMessage) {
+
+                sameOperatorMessage.style.display =
+                  "none";
+
+              }
+
+            }
+          );
+
+        });
+
+
+        // =================================================
+        // 6. 回答確定前の確認処理
+        // =================================================
 
         submitHandler = function (event) {
 
-          // 締切時刻を過ぎている場合
 
-          if (
-            !mainTimeExpired &&
-            mainDeadline !== null &&
-            Date.now() >= mainDeadline
-          ) {
-
-            mainTimeExpired = true;
-
-            clearMainTimer();
-
-            closeActiveMainDialog();
-
-            return;
-
-          }
-
-
-          // 確認画面で続行を選択した後
+          // -----------------------------------------------
+          // 制限時間内に確認画面で続行を確定した場合
+          // -----------------------------------------------
 
           if (allowNextSubmit) {
 
@@ -3032,16 +3108,28 @@
           }
 
 
-          // 時間切れ後はそのまま回答を確定
+          // -----------------------------------------------
+          // 時間切れの場合
+          // -----------------------------------------------
 
-          if (mainTimeExpired) {
+          if (deadlineReached()) {
+
+            mainTimeExpired = true;
+
+            clearMainTimer();
 
             closeActiveMainDialog();
+
+            // 現時点の回答で確定する
 
             return;
 
           }
 
+
+          // -----------------------------------------------
+          // 現在の回答を取得
+          // -----------------------------------------------
 
           var operators =
             getSelectedOperators(form);
@@ -3050,7 +3138,9 @@
             countSelected(operators);
 
 
-          // 3つすべてが同じ演算子の場合
+          // -----------------------------------------------
+          // 3つすべて同じ演算子の場合
+          // -----------------------------------------------
 
           if (areAllThreeTheSame(operators)) {
 
@@ -3072,16 +3162,23 @@
                 "alert"
               );
 
-              form.appendChild(sameOperatorMessage);
+              form.appendChild(
+                sameOperatorMessage
+              );
 
             }
 
 
             sameOperatorMessage.textContent =
+
               "3つすべてを同じ演算子にすることはできません。" +
+
               "別の組み合わせを選択してください。";
 
-            sameOperatorMessage.style.display = "block";
+
+            sameOperatorMessage.style.display =
+              "block";
+
 
             focusFirstBlankSlot(form);
 
@@ -3090,18 +3187,36 @@
           }
 
 
+          // -----------------------------------------------
           // 3つすべて選択されている場合
+          // -----------------------------------------------
 
           if (selectedCount === 3) {
+
             return;
+
           }
 
 
+          // -----------------------------------------------
           // 未選択または一部選択の場合
+          // -----------------------------------------------
 
           event.preventDefault();
 
           event.stopImmediatePropagation();
+
+
+          // 確認画面の重複表示を防止
+
+          if (
+            activeMainDialog &&
+            activeMainDialog.open
+          ) {
+
+            return;
+
+          }
 
 
           var message;
@@ -3110,77 +3225,134 @@
           if (selectedCount === 0) {
 
             message =
+
               "3つすべてが未選択です。" +
+
               "この問題をスキップして次へ進みますか？";
 
           } else {
 
             message =
+
               "未選択の空欄があります。" +
+
               "このまま次へ進みますか？";
 
           }
 
 
-          activeMainDialog = createPartialAnswerDialog(
+          activeMainDialog =
+            createPartialAnswerDialog(
 
-            message,
+              message,
 
-            // 回答に戻る
 
-            function () {
+              // -------------------------------------------
+              // 回答に戻る
+              // -------------------------------------------
 
-              if (operatorPicker) {
+              function () {
 
-                operatorPicker.focusFirstBlank();
+                if (deadlineReached()) {
 
-              } else {
+                  forceFinishMainTask();
 
-                focusFirstBlankSlot(form);
+                  return;
+
+                }
+
+
+                if (operatorPicker) {
+
+                  operatorPicker.focusFirstBlank();
+
+                } else {
+
+                  focusFirstBlankSlot(form);
+
+                }
+
+              },
+
+
+              // -------------------------------------------
+              // そのまま次へ進む
+              // -------------------------------------------
+
+              function () {
+
+
+                // 確認画面の表示中に時間切れとなった場合
+
+                if (deadlineReached()) {
+
+                  forceFinishMainTask();
+
+                  return;
+
+                }
+
+
+                // 制限時間内に続行を確定したことを記録
+
+                responseConfirmationConfirmed =
+                  true;
+
+                allowNextSubmit = true;
+
+
+                requestFormSubmit(form);
 
               }
 
-            },
-
-
-            // そのまま次へ進む
-
-            function () {
-
-              responseConfirmationConfirmed = true;
-
-              allowNextSubmit = true;
-
-              requestFormSubmit(form);
-
-            }
-
-          );
+            );
 
         };
 
 
-        // capture=trueにして、プラグイン側より先に確認する
+        // jsPsychの送信処理より先に回答を確認
 
         form.addEventListener(
+
           "submit",
+
           submitHandler,
+
           true
+
         );
+
+
+        // =================================================
+        // 7. 制限時間の計測開始
+        // =================================================
+
+        // 最初の本番問題でのみ開始される
+
+        startMainTimer();
+
+
+        // 読み込み中に締切時刻を過ぎていた場合
+
+        if (deadlineReached()) {
+
+          forceFinishMainTask();
+
+        }
 
       },
 
 
-      // -----------------------------------------------------
-      // 問題回答後
-      // -----------------------------------------------------
+      // ===================================================
+      // 8. 問題回答後のデータ処理
+      // ===================================================
 
       on_finish: function (data) {
 
 
-        // ------------------------------------------
-        // 1. 回答内容を取得
-        // ------------------------------------------
+        // -------------------------------------------------
+        // 8-1. 回答内容を取得
+        // -------------------------------------------------
 
         var response = data.response || {};
 
@@ -3194,84 +3366,108 @@
 
         ];
 
+
         var selectedCount =
           countSelected(operators);
+
 
         var allSame =
           areAllThreeTheSame(operators);
 
-        var validComplete =
-          selectedCount === 3 && !allSame;
+
+        // 3つすべて選択済みで、
+        // 同じ演算子3つの組み合わせではない場合
+
+        var validComplete = (
+
+          selectedCount === 3 &&
+
+          !allSame
+
+        );
 
 
-        // ------------------------------------------
-        // 2. 回答状態を判定
-        // ------------------------------------------
+        // -------------------------------------------------
+        // 8-2. クリア履歴の取得
+        // -------------------------------------------------
+
+        var clearCount =
+          responseHistory.clearCount;
+
+
+        var everSelected = (
+
+          responseHistory.everSelected ||
+
+          selectedCount > 0 ||
+
+          clearCount > 0
+
+        );
+
+
+        var clearedWithoutResponse = (
+
+          clearCount > 0 &&
+
+          selectedCount === 0
+
+        );
+
+
+        // -------------------------------------------------
+        // 8-3. 回答状態を判定
+        // -------------------------------------------------
 
         var responseStatus;
 
 
         if (mainTimeExpired) {
 
-          responseStatus = "timeout_interrupted";
+          responseStatus =
+            "timeout_interrupted";
 
         } else if (selectedCount === 0) {
 
+
           if (responseConfirmationConfirmed) {
 
-            responseStatus = "skipped_by_participant";
+            responseStatus =
+              "skipped_by_participant";
 
           } else {
 
-            responseStatus = "blank_unconfirmed";
+            responseStatus =
+              "blank_unconfirmed";
 
           }
 
+
         } else if (selectedCount < 3) {
 
-          responseStatus = "partial_response";
+          responseStatus =
+            "partial_response";
 
         } else if (allSame) {
 
-          responseStatus = "invalid_same_operator";
+          responseStatus =
+            "invalid_same_operator";
 
         } else {
 
-          responseStatus = "complete_response";
+          responseStatus =
+            "complete_response";
 
         }
 
 
-                // ------------------------------------------
-        // 3. 分母に含める問題か判定
-        // ------------------------------------------
+        // -------------------------------------------------
+        // 8-4. 正答率の分母に含めるか判定
+        // -------------------------------------------------
 
-        // クリア回数
-
-        var clearCount =
-          responseHistory.clearCount;
-
-
-        // 一度でも演算子を選択したか
-
-        var everSelected = (
-          responseHistory.everSelected ||
-          selectedCount > 0
-        );
-
-
-        // クリア後、すべて未選択の状態で
-        // 回答が終了したか
-
-        var clearedWithoutResponse = (
-          clearCount > 0 &&
-          selectedCount === 0
-        );
-
-
-        // 正答率の分母に含める条件
+        // 分母に含める条件
         //
-        // ① 演算子を1つ以上選択している
+        // ① 演算子が1つ以上選択されている
         // ② スキップを確定している
         // ③ クリアボタンを1回以上押している
         //
@@ -3281,62 +3477,70 @@
 
           selectedCount > 0 ||
 
-          responseStatus === "skipped_by_participant" ||
+          responseStatus ===
+            "skipped_by_participant" ||
 
           clearCount > 0
 
         );
 
 
-        // ------------------------------------------
-        // 4. 参加者・問題情報
-        // ------------------------------------------
+        // -------------------------------------------------
+        // 8-5. 参加者・問題情報
+        // -------------------------------------------------
 
-        data.participant_id = PARTICIPANT_ID;
+        data.participant_id =
+          PARTICIPANT_ID;
 
-        data.condition = CONDITION;
+        data.condition =
+          CONDITION;
 
-        data.question_id = question.id;
+        data.question_id =
+          question.id;
 
-        data.question_order = order;
+        data.question_order =
+          order;
 
         data.question_presented = 1;
 
 
-        // ------------------------------------------
-        // 5. 演算子の回答
-        // ------------------------------------------
+        // -------------------------------------------------
+        // 8-6. 演算子の回答
+        // -------------------------------------------------
 
-        data.op1 = operators[0];
+        data.op1 =
+          operators[0];
 
-        data.op2 = operators[1];
+        data.op2 =
+          operators[1];
 
-        data.op3 = operators[2];
+        data.op3 =
+          operators[2];
 
-        data.selected_operator_count = selectedCount;
-
-        // クリアボタンの使用回数
-
-        data.clear_count = clearCount;
+        data.selected_operator_count =
+          selectedCount;
 
 
-        // 一度でも演算子を選択したか
+        // -------------------------------------------------
+        // 8-7. クリア履歴
+        // -------------------------------------------------
+
+        data.clear_count =
+          clearCount;
 
         data.ever_selected =
           everSelected ? 1 : 0;
-
-
-        // クリア後、すべて未選択で終了したか
 
         data.cleared_without_response =
           clearedWithoutResponse ? 1 : 0;
 
 
-                // ------------------------------------------
-        // 6. 回答状態
-        // ------------------------------------------
+        // -------------------------------------------------
+        // 8-8. 回答状態
+        // -------------------------------------------------
 
-        data.response_status = responseStatus;
+        data.response_status =
+          responseStatus;
 
 
         // 正答率の分母に含めるか
@@ -3352,16 +3556,15 @@
 
 
         // 有効な完答
-        // 時間切れでも3つすべて選択していれば
-        // 有効な完答として扱う
+        // 時間切れでも3つ選択済みなら採点対象とする
 
         data.valid_complete_response =
           validComplete ? 1 : 0;
 
 
-        // 部分回答
-        // クリア後に未選択のまま時間切れとなった
-        // 問題も未完答として扱う
+        // 未完答
+        // クリア後に未選択で終了した問題も含む
+        // ただし、確定したスキップは除く
 
         data.incomplete_response = (
 
@@ -3372,7 +3575,9 @@
 
           (
             clearedWithoutResponse &&
-            responseStatus !== "skipped_by_participant"
+
+            responseStatus !==
+              "skipped_by_participant"
           )
 
         ) ? 1 : 0;
@@ -3381,8 +3586,12 @@
         // スキップを確定したか
 
         data.skipped_by_participant =
-          responseStatus === "skipped_by_participant"
+
+          responseStatus ===
+            "skipped_by_participant"
+
             ? 1
+
             : 0;
 
 
@@ -3398,22 +3607,25 @@
           responseConfirmationConfirmed ? 1 : 0;
 
 
-        // ------------------------------------------
-        // 7. 問題ごとの回答時間
-        // ------------------------------------------
+        // -------------------------------------------------
+        // 8-9. 問題ごとの回答時間
+        // -------------------------------------------------
 
-        // jsPsychが測定した反応時間
-        // 単位はミリ秒
+        // 単位：ミリ秒
+        // クリア操作によるリセットは行わない
 
         data.response_time_ms =
+
           typeof data.rt === "number"
+
             ? data.rt
+
             : null;
 
 
-        // ------------------------------------------
-        // 8. 時間切れ
-        // ------------------------------------------
+        // -------------------------------------------------
+        // 8-10. 時間切れ
+        // -------------------------------------------------
 
         data.time_limit_reached =
           mainTimeExpired ? 1 : 0;
@@ -3422,43 +3634,66 @@
           mainTimeExpired ? 1 : 0;
 
 
-        // ------------------------------------------
-        // 9. 正誤
-        // ------------------------------------------
+        // -------------------------------------------------
+        // 8-11. 正誤
+        // -------------------------------------------------
 
-        // 正答は参加者側のJavaScriptには含めない
-        // 後から別途採点する
+        // 本番問題の正解は参加者側に含めない
+        // データ出力後に採点する
 
         data.correct = null;
 
 
-        // ------------------------------------------
-        // 10. イベント処理を解除
-        // ------------------------------------------
+        // -------------------------------------------------
+        // 8-12. イベント処理の解除
+        // -------------------------------------------------
 
-        if (
-          submitHandler &&
-          mainFormForThisTrial
-        ) {
+        if (mainFormForThisTrial) {
 
-          mainFormForThisTrial.removeEventListener(
-            "submit",
-            submitHandler,
-            true
-          );
+
+          if (submitHandler) {
+
+            mainFormForThisTrial.removeEventListener(
+
+              "submit",
+
+              submitHandler,
+
+              true
+
+            );
+
+          }
+
+
+          if (deadlineClickHandler) {
+
+            mainFormForThisTrial.removeEventListener(
+
+              "click",
+
+              deadlineClickHandler,
+
+              true
+
+            );
+
+          }
 
         }
+
 
         closeActiveMainDialog();
 
         activeMainForm = null;
+
+        mainFormForThisTrial = null;
 
       }
 
     };
 
   }
-
 
   // =========================================================
   // 13. CSSの適用
