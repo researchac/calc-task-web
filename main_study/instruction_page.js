@@ -21,20 +21,31 @@
 
   window.CALC_CONDITION = CONDITION;
 
+
   // =========================================================
   // 2. 条件ごとの教示文
   // =========================================================
 
   // ---------------------------------------------------------
-  // 促進条件：ポイントの獲得
+  // 促進条件：正答の獲得・より良い結果
   // ---------------------------------------------------------
 
   var PROMOTION_INSTRUCTION_TEXT = `
 
-    <p>
+    <h3 class="calc-point-heading">
+
+      正答を獲得し、より良い結果を目指す
+
+    </h3>
+
+
+    <p class="calc-point-intro">
+
       正解した問題1問につき、
       <strong>1ポイントを獲得できます。</strong>
+
     </p>
+
 
     <div class="calc-point-table">
 
@@ -54,6 +65,7 @@
 
       </div>
 
+
       <div class="calc-point-item">
 
         <span class="calc-point-label">
@@ -65,28 +77,18 @@
         </span>
 
         <span class="calc-point-description">
-          ポイント獲得なし
+          獲得なし
         </span>
 
       </div>
 
     </div>
 
+
     <p class="calc-point-goal">
 
-      <strong>
-        取り組んだ問題のうち、
-        できるだけ多くの問題で
-        ポイントを獲得することを目指してください。
-      </strong>
-
-    </p>
-
-    <p class="calc-point-score">
-
-      最終的な成績は、
-      取り組んだ問題数に対する
-      獲得ポイントの割合で算出します。
+      ポイントを獲得できる問題の割合を高め、
+      <strong>より高い成績を目指して取り組んでください。</strong>
 
     </p>
 
@@ -94,18 +96,26 @@
 
 
   // ---------------------------------------------------------
-  // 予防条件：ポイントの損失回避
+  // 予防条件：誤答の防止・悪い結果の回避
   // ---------------------------------------------------------
 
   var PREVENTION_INSTRUCTION_TEXT = `
 
-    <p>
+    <h3 class="calc-point-heading">
+
+      誤答を防ぎ、悪い結果を回避する
+
+    </h3>
+
+
+    <p class="calc-point-intro">
 
       取り組んだ問題1問につき1ポイントが与えられ、
       正解できなかった場合は
       <strong>1ポイントが減点されます。</strong>
 
     </p>
+
 
     <div class="calc-point-table">
 
@@ -120,10 +130,11 @@
         </span>
 
         <span class="calc-point-description">
-          ポイント減点なし
+          減点なし
         </span>
 
       </div>
+
 
       <div class="calc-point-item">
 
@@ -143,21 +154,11 @@
 
     </div>
 
+
     <p class="calc-point-goal">
 
-      <strong>
-        取り組んだ問題のうち、
-        できるだけ多くの問題で
-        ポイントを失わないことを目指してください。
-      </strong>
-
-    </p>
-
-    <p class="calc-point-score">
-
-      最終的な成績は、
-      取り組んだ問題数に対する
-      残ったポイントの割合で算出します。
+      ポイントを失う問題の割合を抑え、
+      <strong>成績が下がることを防ぐように取り組んでください。</strong>
 
     </p>
 
@@ -175,10 +176,16 @@
     selectedInstruction =
       PROMOTION_INSTRUCTION_TEXT;
 
-  } else {
+  } else if (CONDITION === "prevention") {
 
     selectedInstruction =
       PREVENTION_INSTRUCTION_TEXT;
+
+  } else {
+
+    throw new Error(
+      "実験条件が正しく設定されていません。"
+    );
 
   }
 
@@ -200,7 +207,91 @@
     <style>
 
       /* =========================================
-         ポイント制の説明
+         1. 教示文ページ全体
+         ========================================= */
+
+      .calc-instruction {
+
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 760px;
+        margin: 12px auto;
+        padding: 22px;
+        text-align: left;
+        line-height: 1.8;
+
+      }
+
+
+      /* =========================================
+         2. 共通の説明文
+         ========================================= */
+
+      .calc-instruction .calc-point-common {
+
+        margin: 0 0 18px;
+        font-size: 16px;
+        line-height: 1.8;
+
+      }
+
+
+      /* =========================================
+         3. 条件別の教示文カード
+         ========================================= */
+
+      .calc-instruction .calc-info-card {
+
+        margin: 18px 0;
+        padding: 20px 22px;
+
+        border: 1px solid #cbd8e3;
+        border-left: 4px solid #557b9c;
+        border-radius: 9px;
+
+        background: #f3f6fa;
+
+        text-align: left;
+        line-height: 1.8;
+
+      }
+
+
+      /* =========================================
+         4. 条件別の見出し
+         ========================================= */
+
+      .calc-instruction .calc-point-heading {
+
+        margin: 0 0 14px;
+
+        color: #294b68;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.6;
+
+      }
+
+
+      /* =========================================
+         5. ポイント制の説明
+         ========================================= */
+
+      .calc-instruction
+      .calc-info-card
+      .calc-point-intro {
+
+        margin: 0 0 16px;
+
+        color: #222222;
+        font-size: 16px;
+        line-height: 1.8;
+
+      }
+
+
+      /* =========================================
+         6. ポイントカードの配置
          ========================================= */
 
       .calc-instruction .calc-point-table {
@@ -211,34 +302,31 @@
           repeat(2, minmax(0, 1fr));
 
         gap: 12px;
-
-        margin: 22px 0;
+        margin: 16px 0 18px;
 
       }
 
 
-      /* ポイントの表示カード */
+      /* =========================================
+         7. ポイントカード
+         ========================================= */
 
       .calc-instruction .calc-point-item {
 
         display: flex;
-
         flex-direction: column;
 
         justify-content: center;
-
         align-items: center;
 
         box-sizing: border-box;
 
         min-width: 0;
+        min-height: 115px;
 
-        min-height: 140px;
-
-        padding: 15px 8px;
+        padding: 12px 8px;
 
         border: 1px solid #cbd8e3;
-
         border-radius: 8px;
 
         background: #ffffff;
@@ -252,16 +340,9 @@
 
       .calc-instruction .calc-point-label {
 
-        display: block;
-
-        margin-bottom: 8px;
-
         color: #455b70;
-
-        font-size: 14px;
-
+        font-size: 15px;
         font-weight: 600;
-
         line-height: 1.5;
 
       }
@@ -271,147 +352,142 @@
 
       .calc-instruction .calc-point-number {
 
-        display: block;
+        margin: 5px 0;
 
         color: #294b68;
-
         font-size: 36px;
-
         font-weight: 700;
-
-        line-height: 1.4;
+        line-height: 1.3;
 
       }
 
 
-      /* ポイントの説明 */
+      /* ポイント獲得・減点の説明 */
 
       .calc-instruction .calc-point-description {
 
-        display: block;
-
-        margin-top: 5px;
-
         color: #455b70;
-
         font-size: 14px;
-
         line-height: 1.5;
 
       }
 
 
-      /* 条件ごとの目標 */
+      /* =========================================
+         8. 条件別の目標
+         ========================================= */
 
       .calc-instruction
       .calc-info-card
       .calc-point-goal {
 
-        margin: 22px 0 14px;
+        margin: 0;
 
         color: #294b68;
-
-        font-size: 18px;
-
-        line-height: 1.9;
-
-      }
-
-
-      /* 最終的な成績の算出方法 */
-
-      .calc-instruction
-      .calc-info-card
-      .calc-point-score {
-
-        margin: 14px 0 0;
-
-        padding-top: 14px;
-
-        border-top: 1px solid #cbd8e3;
-
-        font-size: 15px;
-
+        font-size: 17px;
         line-height: 1.8;
 
       }
 
+      .calc-instruction .calc-point-goal strong {
 
-      /* 両条件共通の採点上の注意 */
-
-      .calc-instruction .calc-point-note {
-
-        margin: 18px 0 22px;
-
-        padding: 14px 16px;
-
-        border: 1px solid #dddddd;
-
-        border-radius: 7px;
-
-        background: #f8f8f8;
-
-        color: #444444;
-
-        font-size: 14px;
-
-        line-height: 1.8;
-
-      }
-
-
-      .calc-instruction .calc-point-note p {
-
-        margin: 0 0 10px;
-
-      }
-
-
-      .calc-instruction
-      .calc-point-note
-      p:last-child {
-
-        margin-bottom: 0;
-
-      }
-
-
-      .calc-instruction .calc-point-note ul {
-
-        margin: 8px 0 12px;
-
-        padding-left: 1.4em;
-
-      }
-
-
-      .calc-instruction .calc-point-note li {
-
-        margin-bottom: 5px;
+        font-weight: 700;
 
       }
 
 
       /* =========================================
-         スマートフォン対応
+         9. 両条件共通の補足説明
+         ========================================= */
+
+      .calc-instruction .calc-point-note {
+
+        margin: 14px 2px 0;
+
+        color: #666666;
+        font-size: 13px;
+        line-height: 1.7;
+
+      }
+
+      .calc-instruction .calc-point-note p {
+
+        margin: 5px 0;
+
+      }
+
+
+      /* =========================================
+         10. スマートフォン対応
          ========================================= */
 
       @media screen and (max-width: 600px) {
 
+        .calc-instruction {
+
+          padding: 14px;
+
+        }
+
+
+        .calc-instruction h2 {
+
+          font-size: 20px;
+
+        }
+
+
+        .calc-instruction .calc-point-common {
+
+          font-size: 14px;
+
+        }
+
+
+        .calc-instruction .calc-info-card {
+
+          margin: 14px 0;
+          padding: 16px 12px;
+
+        }
+
+
+        .calc-instruction .calc-point-heading {
+
+          margin-bottom: 12px;
+          font-size: 17px;
+
+        }
+
+
+        .calc-instruction
+        .calc-info-card
+        .calc-point-intro {
+
+          font-size: 14px;
+
+        }
+
+
         .calc-instruction .calc-point-table {
 
           gap: 8px;
-
-          margin: 16px 0;
+          margin: 12px 0 14px;
 
         }
 
 
         .calc-instruction .calc-point-item {
 
-          min-height: 125px;
+          min-height: 100px;
+          padding: 10px 5px;
 
-          padding: 12px 6px;
+        }
+
+
+        .calc-instruction .calc-point-label {
+
+          font-size: 13px;
 
         }
 
@@ -423,11 +499,9 @@
         }
 
 
-        .calc-instruction .calc-point-label,
-
         .calc-instruction .calc-point-description {
 
-          font-size: 13px;
+          font-size: 12px;
 
         }
 
@@ -436,25 +510,14 @@
         .calc-info-card
         .calc-point-goal {
 
-          font-size: 16px;
-
-        }
-
-
-        .calc-instruction
-        .calc-info-card
-        .calc-point-score {
-
-          font-size: 14px;
+          font-size: 15px;
 
         }
 
 
         .calc-instruction .calc-point-note {
 
-          padding: 12px;
-
-          font-size: 13px;
+          font-size: 12px;
 
         }
 
@@ -465,25 +528,28 @@
 
     <div class="calc-instruction">
 
+
+      <!-- ページタイトル -->
+
       <h2>
+
         本番課題への取り組みについて
+
       </h2>
 
 
-      <p>
+      <!-- 両条件共通の説明 -->
+
+      <p class="calc-point-common">
 
         これから行う計算課題では、
-        取り組んだ問題の回答結果に応じて
-        ポイントを算出します。
-
-        <br>
-
-        以下の点を意識して課題に回答してください。
+        取り組んだ問題の回答結果をもとに
+        成績を算出します。
 
       </p>
 
 
-      <!-- 条件別教示文 -->
+      <!-- 条件別の教示文 -->
 
       <div class="calc-info-card">
 
@@ -492,65 +558,38 @@
       </div>
 
 
-      <!-- 両条件共通の補足説明 -->
+      <!-- 共通の補足説明 -->
 
       <div class="calc-point-note">
 
         <p>
-          <strong>ポイントの算出について</strong>
+
+          ※成績は、取り組んだ問題数に対する
+          最終的な得点の割合で算出します。
+
         </p>
 
         <p>
-          以下の場合も、取り組んだ問題として
-          成績の算出対象になります。
-        </p>
 
-        <ul>
+          ※スキップ・未完答は不正解扱いです。
+          時間切れ時はその時点の回答で判定し、
+          未操作のまま時間切れとなった問題・
+          未提示問題は集計対象外です。
 
-          <li>
-            問題をスキップした場合
-          </li>
-
-          <li>
-            一部の空欄が未選択のまま
-            回答を終了した場合
-          </li>
-
-          <li>
-            回答をクリアした後、
-            未選択のまま制限時間に達した場合
-          </li>
-
-        </ul>
-
-        <p>
-          制限時間に達した場合は、
-          その時点での回答内容に基づいて判定します。
         </p>
 
         <p>
-          ただし、一度も演算子を選択せずに
-          制限時間に達した問題や、
-          表示されなかった問題は
-          成績の算出対象になりません。
-        </p>
 
-        <p>
-          ポイントは課題中には表示されません。
+          ※ポイントは課題中には表示されません。
+
         </p>
 
       </div>
 
 
-      <p>
-
-        内容を確認したら、
-        ボタンを押して本番課題を開始してください。
-
-      </p>
-
     </div>
 
   `;
+
 
   })();
