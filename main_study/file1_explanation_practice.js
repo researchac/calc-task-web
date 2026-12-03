@@ -67,6 +67,8 @@
 
     style.id = "calc-task-file1-style";
 
+    
+
     style.textContent = `
 
       /* -----------------------------------------------------
@@ -371,6 +373,347 @@
     document.head.appendChild(style);
   }
 
+  
+      /* =====================================================
+         課題説明ページ専用デザイン
+         ===================================================== */
+
+      .calc-instruction-page.calc-guide {
+        max-width: 760px;
+        margin: 12px auto;
+        padding: 12px 20px;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #303840;
+        text-align: left;
+      }
+
+      .calc-guide * {
+        box-sizing: border-box;
+      }
+
+      /* ページタイトル */
+
+      .calc-guide h1 {
+        margin: 0 0 18px;
+        padding-bottom: 14px;
+        border-bottom: 2px solid #b4cada;
+        color: #294b68;
+        font-size: 24px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .calc-guide .guide-intro {
+        margin: 0 0 18px;
+        text-align: center;
+      }
+
+      /* =====================================================
+         問題の表示例
+         ===================================================== */
+
+      .calc-guide .guide-example {
+        margin-bottom: 20px;
+        padding: 18px 12px;
+        border: 1px solid #d8e1e9;
+        border-radius: 8px;
+        background: #f1f5f9;
+        text-align: center;
+      }
+
+      .calc-guide .guide-example-label {
+        margin: 0 0 12px;
+        color: #526475;
+        font-size: 14px;
+      }
+
+      .calc-guide .guide-equation {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin: 12px 0 18px;
+        font-size: 28px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .calc-guide .guide-slot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border: 2px solid #8896a2;
+        border-radius: 6px;
+        background: #ffffff;
+      }
+
+      .calc-guide .guide-slot-active {
+        border: 2px solid #3569a8;
+        background: #e3edf8;
+      }
+
+      .calc-guide .guide-action {
+        margin: 8px 0;
+        font-size: 14px;
+      }
+
+      .calc-guide .guide-arrow {
+        margin: 4px 0;
+        color: #647e94;
+        font-size: 24px;
+        line-height: 1.3;
+      }
+
+      /* 演算子の表示例 */
+
+      .calc-guide .guide-operators {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 12px 0;
+      }
+
+      .calc-guide .guide-operator {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 44px;
+        border: 1px solid #a4b3c0;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #294b68;
+        font-size: 25px;
+        font-weight: 600;
+        line-height: 1;
+      }
+
+      /* クリアボタンの表示例 */
+
+      .calc-guide .guide-clear-example {
+        display: inline-block;
+        margin: 2px 0 0;
+        padding: 7px 18px;
+        border: 1px solid #b8c3cd;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #526475;
+        font-size: 14px;
+      }
+
+      /* =====================================================
+         各説明カード
+         ===================================================== */
+
+      .calc-guide .guide-section {
+        margin: 0 0 16px;
+        border: 1px solid #d8e1e9;
+        border-radius: 8px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      .calc-guide .guide-heading {
+        margin: 0;
+        padding: 10px 16px;
+        border-bottom: 1px solid #d8e1e9;
+        background: #eef3f8;
+        color: #294b68;
+        font-size: 17px;
+        font-weight: 700;
+        text-align: left;
+      }
+
+      .calc-guide .guide-body {
+        padding: 14px 18px;
+      }
+
+      .calc-guide .guide-body p {
+        margin: 0 0 10px;
+      }
+
+      .calc-guide .guide-body p:last-child {
+        margin-bottom: 0;
+      }
+
+      .calc-guide .guide-body ul {
+        margin: 0;
+        padding-left: 1.3em;
+      }
+
+      .calc-guide .guide-body li {
+        margin: 0 0 8px;
+        padding-left: 2px;
+      }
+
+      .calc-guide .guide-body li:last-child {
+        margin-bottom: 0;
+      }
+
+      /* =====================================================
+         計算の優先順位
+         ===================================================== */
+
+      .calc-guide .guide-priority {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: 0 0 14px;
+      }
+
+      .calc-guide .guide-priority-item {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 8px;
+        border-radius: 6px;
+        background: #edf2f7;
+        text-align: center;
+      }
+
+      .calc-guide .guide-priority-symbol {
+        display: block;
+        color: #294b68;
+        font-size: 26px;
+        font-weight: 700;
+      }
+
+      .calc-guide .guide-priority-label {
+        display: block;
+        color: #526475;
+        font-size: 14px;
+      }
+
+      .calc-guide .guide-priority-arrow {
+        flex-shrink: 0;
+        color: #647e94;
+        font-size: 24px;
+      }
+
+      /* =====================================================
+         本番の問題数・制限時間
+         ===================================================== */
+
+      .calc-guide .guide-summary {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .calc-guide .guide-summary-item {
+        padding: 12px 8px;
+        border: 1px solid #d8e1e9;
+        border-radius: 7px;
+        background: #f1f5f9;
+        text-align: center;
+      }
+
+      .calc-guide .guide-summary-label {
+        display: block;
+        color: #526475;
+        font-size: 14px;
+      }
+
+      .calc-guide .guide-summary-number {
+        color: #294b68;
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .calc-guide .guide-summary-unit {
+        margin-left: 4px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      /* =====================================================
+         練習問題への案内
+         ===================================================== */
+
+      .calc-guide .guide-footer {
+        margin: 20px 0 0;
+        padding: 4px 0;
+        font-size: 15px;
+        text-align: center;
+      }
+
+      /* =====================================================
+         スマートフォン対応
+         ===================================================== */
+
+      @media screen and (max-width: 600px) {
+
+        .calc-instruction-page.calc-guide {
+          padding: 8px;
+          margin: 8px auto;
+          font-size: 15px;
+          line-height: 1.75;
+        }
+
+        .calc-guide h1 {
+          font-size: 21px;
+          margin-bottom: 14px;
+        }
+
+        .calc-guide .guide-example {
+          padding: 14px 8px;
+        }
+
+        .calc-guide .guide-equation {
+          gap: 4px;
+          font-size: 22px;
+        }
+
+        .calc-guide .guide-slot {
+          width: clamp(20px, 8vw, 36px);
+          height: clamp(20px, 8vw, 36px);
+        }
+
+        .calc-guide .guide-operators {
+          gap: 10px;
+        }
+
+        .calc-guide .guide-operator {
+          width: 40px;
+          height: 40px;
+          font-size: 23px;
+        }
+
+        .calc-guide .guide-heading {
+          padding: 9px 12px;
+          font-size: 16px;
+        }
+
+        .calc-guide .guide-body {
+          padding: 12px;
+        }
+
+        .calc-guide .guide-section {
+          margin-bottom: 12px;
+        }
+
+        .calc-guide .guide-priority-symbol {
+          font-size: 24px;
+        }
+
+        .calc-guide .guide-summary-number {
+          font-size: 28px;
+        }
+
+        .calc-guide .guide-footer {
+          font-size: 14px;
+        }
+
+      }
+
+
 
   // =========================================================
   // 5. 共通関数
@@ -640,7 +983,112 @@
     });
 
 
+    // ---------------------------------------------------------
+    // 回答クリアボタン
+    // ---------------------------------------------------------
+
+    const clearArea = document.createElement("div");
+
+    clearArea.className = "calc-clear-area";
+
+
+    const clearButton = document.createElement("button");
+
+    clearButton.type = "button";
+
+    clearButton.className = "calc-clear-button";
+
+    clearButton.textContent = "回答をクリア";
+
+    clearButton.disabled = true;
+
+
+    clearArea.appendChild(clearButton);
+
+
+    // 演算子一覧の下に配置
+
+    picker.insertAdjacentElement(
+      "afterend",
+      clearArea
+    );
+
+
+    // ボタンの有効・無効を更新
+
+    function updateClearButton() {
+
+      clearButton.disabled = countSelected() === 0;
+
+    }
+
+
+    // 演算子を選択した場合
+
+    picker.addEventListener(
+      "click",
+      updateClearButton
+    );
+
+
+    // クリアボタンを押した場合
+
+    clearButton.addEventListener("click", function () {
+
+      // すべての演算子を消去
+
+      practiceSelectedOperators = ["", "", ""];
+
+
+      // 最初の空欄を選択状態にする
+
+      activeSlotIndex = 0;
+
+
+      // 空欄の表示を更新
+
+      renderPracticeSlots();
+
+
+      // 演算子一覧を表示
+
+      picker.hidden = false;
+
+
+      // エラーメッセージを消去
+
+      const errorMessage = document.getElementById(
+        "calc-practice-error"
+      );
+
+      if (errorMessage) {
+
+        errorMessage.textContent = "";
+
+      }
+
+
+      // 最初の空欄にフォーカス
+
+      const firstSlot = equation.querySelector(
+        '.calc-operator-slot[data-slot="0"]'
+      );
+
+      if (firstSlot) {
+
+        firstSlot.focus();
+
+      }
+
+
+      updateClearButton();
+
+    });
+
+
     renderPracticeSlots();
+
+    updateClearButton();
 
   }
 
@@ -756,6 +1204,7 @@
   };
 
 
+  
   // =========================================================
   // 9. 課題説明
   // =========================================================
@@ -766,90 +1215,261 @@
 
     stimulus: `
 
-      <div class="calc-task-page calc-instruction-page">
+      <div class="calc-task-page calc-instruction-page calc-guide">
 
         <h1>課題の説明</h1>
 
-        <p>
-          これから、数字と計算記号を用いた計算課題に取り組んでいただきます。
+        <p class="guide-intro">
+          数字と演算子を用いた計算課題に
+          取り組んでいただきます。
         </p>
 
-        <h2>回答方法</h2>
 
-        <div class="calc-instruction-box">
+        <!-- =============================================
+             問題の表示例
+             ============================================= -->
 
-          <p>
-            画面には、数字と3つの空欄（□）からなる不完全な等式が表示されます。<br>
-            <strong>空欄には、演算子が入ります。</strong>
+        <div class="guide-example">
+
+          <p class="guide-example-label">
+            問題の表示例
           </p>
 
-          <p>
-            等式が成立するように、3つの空欄をクリックし、
-            次の4種類の演算子から1つずつ選択してください。<br>
-            同じ演算子は複数回使えます。<br>
-            ただし、<strong>3つすべてを同じ演算子にはできません。</strong>
+          <div class="guide-equation"
+               aria-label="2、空欄、3、空欄、4、空欄、5、イコール5">
+
+            <span>2</span>
+
+            <span class="guide-slot guide-slot-active"></span>
+
+            <span>3</span>
+
+            <span class="guide-slot"></span>
+
+            <span>4</span>
+
+            <span class="guide-slot"></span>
+
+            <span>5</span>
+
+            <span>＝</span>
+
+            <span>5</span>
+
+          </div>
+
+          <p class="guide-action">
+            空欄をクリックして演算子を選択
           </p>
 
-          <p style="text-align:center; font-size:24px; font-weight:bold;">
-            <strong>＋　－　×　÷</strong>
-          </p>
+          <div class="guide-arrow" aria-hidden="true">
+            ↓
+          </div>
 
-          <p>
-            4つの数字の順序は変更できません。<br>
-            また、括弧は使用できません。
-          </p>
+          <div class="guide-operators">
+
+            <span class="guide-operator">＋</span>
+
+            <span class="guide-operator">－</span>
+
+            <span class="guide-operator">×</span>
+
+            <span class="guide-operator">÷</span>
+
+          </div>
+
+          <span class="guide-clear-example">
+            回答をクリア
+          </span>
 
         </div>
 
 
-        <h2>計算上のルール</h2>
+        <!-- =============================================
+             1. 回答方法
+             ============================================= -->
 
-        <div class="calc-instruction-box">
+        <section class="guide-section">
 
-          <ul>
-            <li>
-              掛け算（×）と割り算（÷）を先に計算してください。
-            </li>
+          <h2 class="guide-heading">
+            1．回答方法
+          </h2>
 
-            <li>
-              足し算（＋）と引き算（－）は左から順に計算してください。
-            </li>
+          <div class="guide-body">
 
-            <li>
-              割り算（÷）を使用する場合は、割り切れる組み合わせにしてください。
-            </li>
+            <p>
+              <strong>等式が成立するように、</strong>
+              3つの空欄に演算子を1つずつ選択してください。
+            </p>
 
-            <li>
-              計算途中で負の数にならないようにしてください。
-            </li>
-          </ul>
+            <ul>
 
-        </div>
+              <li>
+                同じ演算子は複数回使用できます。
+                ただし、<strong>3つすべてを
+                同じ演算子にはできません。</strong>
+              </li>
+
+              <li>
+                数字の順序は変更できません。
+                括弧も使用できません。
+              </li>
+
+              <li>
+                <strong>「回答をクリア」</strong>で、
+                すべての空欄を未選択に戻せます。
+              </li>
+
+            </ul>
+
+          </div>
+
+        </section>
 
 
-        <h2>本番の課題について</h2>
+        <!-- =============================================
+             2. 計算上のルール
+             ============================================= -->
 
-        <div class="calc-instruction-box">
+        <section class="guide-section">
+
+          <h2 class="guide-heading">
+            2．計算上のルール
+          </h2>
+
+          <div class="guide-body">
+
+            <!-- 計算の優先順位 -->
+
+            <div class="guide-priority">
+
+              <div class="guide-priority-item">
+
+                <span class="guide-priority-symbol">
+                  ×　÷
+                </span>
+
+                <span class="guide-priority-label">
+                  先に計算
+                </span>
+
+              </div>
+
+              <span class="guide-priority-arrow"
+                    aria-hidden="true">
+                →
+              </span>
+
+              <div class="guide-priority-item">
+
+                <span class="guide-priority-symbol">
+                  ＋　－
+                </span>
+
+                <span class="guide-priority-label">
+                  後に計算
+                </span>
+
+              </div>
+
+            </div>
+
+            <ul>
+
+              <li>
+                同じ優先順位の計算は
+                左から順に行います。
+              </li>
+
+              <li>
+                割り算は、割り切れる組み合わせに
+                してください。
+              </li>
+
+              <li>
+                計算途中で負の数にならないように
+                してください。
+              </li>
+
+            </ul>
+
+          </div>
+
+        </section>
+
+
+        <!-- =============================================
+             3. 本番の課題について
+             ============================================= -->
+
+        <section class="guide-section">
+
+          <h2 class="guide-heading">
+            3．本番の課題について
+          </h2>
+
+          <div class="guide-body">
+
+            <div class="guide-summary">
+
+              <div class="guide-summary-item">
+
+                <span class="guide-summary-label">
+                  問題数
+                </span>
+
+                <span class="guide-summary-number">
+                  20
+                </span>
+
+                <span class="guide-summary-unit">
+                  問
+                </span>
+
+              </div>
+
+              <div class="guide-summary-item">
+
+                <span class="guide-summary-label">
+                  制限時間
+                </span>
+
+                <span class="guide-summary-number">
+                  10
+                </span>
+
+                <span class="guide-summary-unit">
+                  分
+                </span>
+
+              </div>
+
+            </div>
+
+            <p>
+              問題は参加者ごとに異なる順序で
+              表示されます。
+            </p>
+
+            <p>
+              すべての問題には、
+              計算上のルールを満たす正解が存在します。
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- =============================================
+             練習問題への案内
+             ============================================= -->
+
+        <div class="guide-footer">
 
           <p>
-            本番では、全部で20問に取り組んでいただきます。
-          </p>
-
-          <p>
-            制限時間は10分です。
-          </p>
-
-          <p>
-            問題は参加者ごとに異なる順序で表示されます。
-          </p>
-
-        </div>
-
-
-        <div class="calc-instruction-note">
-
-          <p>
-            まずは次の練習問題で、回答方法を確認してください。
+            まずは次の練習問題で、
+            回答方法を確認してください。
           </p>
 
         </div>
@@ -861,7 +1481,9 @@
     choices: [
       "練習問題へ進む"
     ]
+
   };
+
 
 
   // =========================================================
