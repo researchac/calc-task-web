@@ -67,15 +67,13 @@
 
     style.id = "calc-task-file1-style";
 
-    
-
     style.textContent = `
 
-      /* -----------------------------------------------------
-         全体
-      ----------------------------------------------------- */
+      /* =====================================================
+         1. 全体
+         ===================================================== */
 
-      #jspsych-content {
+      #display_stage #jspsych-content {
         width: 100%;
         max-width: 900px;
         margin: 0 auto;
@@ -119,9 +117,9 @@
       }
 
 
-      /* -----------------------------------------------------
-         開始画面
-      ----------------------------------------------------- */
+      /* =====================================================
+         2. 開始画面
+         ===================================================== */
 
       .calc-start-page {
         min-height: 350px;
@@ -142,9 +140,9 @@
       }
 
 
-      /* -----------------------------------------------------
-         課題説明
-      ----------------------------------------------------- */
+      /* =====================================================
+         3. 課題説明
+         ===================================================== */
 
       .calc-instruction-page {
         text-align: left;
@@ -173,9 +171,275 @@
       }
 
 
-      /* -----------------------------------------------------
-         練習問題
-      ----------------------------------------------------- */
+      /* =====================================================
+         4. 新しい課題説明ページ
+         ===================================================== */
+
+      .calc-instruction-page.calc-guide {
+        max-width: 760px;
+        margin: 12px auto;
+        padding: 12px 20px;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #303840;
+        text-align: left;
+      }
+
+      .calc-guide * {
+        box-sizing: border-box;
+      }
+
+      .calc-guide h1 {
+        margin: 0 0 18px;
+        padding-bottom: 14px;
+        border-bottom: 2px solid #b4cada;
+        color: #294b68;
+        font-size: 24px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .calc-guide .guide-intro {
+        margin: 0 0 18px;
+        text-align: center;
+      }
+
+
+      /* 問題の表示例 */
+
+      .calc-guide .guide-example {
+        margin-bottom: 20px;
+        padding: 18px 12px;
+        border: 1px solid #d8e1e9;
+        border-radius: 8px;
+        background: #f1f5f9;
+        text-align: center;
+      }
+
+      .calc-guide .guide-example-label {
+        margin: 0 0 12px;
+        color: #526475;
+        font-size: 14px;
+      }
+
+      .calc-guide .guide-equation {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin: 12px 0 18px;
+        font-size: 28px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .calc-guide .guide-slot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border: 2px solid #8896a2;
+        border-radius: 6px;
+        background: #ffffff;
+      }
+
+      .calc-guide .guide-slot-active {
+        border-color: #3569a8;
+        background: #e3edf8;
+      }
+
+      .calc-guide .guide-action {
+        margin: 8px 0;
+        font-size: 14px;
+      }
+
+      .calc-guide .guide-arrow {
+        margin: 4px 0;
+        color: #647e94;
+        font-size: 24px;
+        line-height: 1.3;
+      }
+
+
+      /* 演算子の表示例 */
+
+      .calc-guide .guide-operators {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 12px 0;
+      }
+
+      .calc-guide .guide-operator {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 44px;
+        border: 1px solid #a4b3c0;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #294b68;
+        font-size: 25px;
+        font-weight: 600;
+        line-height: 1;
+      }
+
+
+      /* 回答クリアボタンの表示例 */
+
+      .calc-guide .guide-clear-example {
+        display: inline-block;
+        margin: 2px 0 0;
+        padding: 7px 18px;
+        border: 1px solid #b8c3cd;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #526475;
+        font-size: 14px;
+      }
+
+
+      /* 各説明カード */
+
+      .calc-guide .guide-section {
+        margin: 0 0 16px;
+        border: 1px solid #d8e1e9;
+        border-radius: 8px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      .calc-guide .guide-heading {
+        margin: 0;
+        padding: 10px 16px;
+        border-bottom: 1px solid #d8e1e9;
+        background: #eef3f8;
+        color: #294b68;
+        font-size: 17px;
+        font-weight: 700;
+        text-align: left;
+      }
+
+      .calc-guide .guide-body {
+        padding: 14px 18px;
+      }
+
+      .calc-guide .guide-body p {
+        margin: 0 0 10px;
+      }
+
+      .calc-guide .guide-body p:last-child {
+        margin-bottom: 0;
+      }
+
+      .calc-guide .guide-body ul {
+        margin: 0;
+        padding-left: 1.3em;
+      }
+
+      .calc-guide .guide-body li {
+        margin: 0 0 8px;
+        padding-left: 2px;
+      }
+
+      .calc-guide .guide-body li:last-child {
+        margin-bottom: 0;
+      }
+
+
+      /* 計算の優先順位 */
+
+      .calc-guide .guide-priority {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: 0 0 14px;
+      }
+
+      .calc-guide .guide-priority-item {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 8px;
+        border-radius: 6px;
+        background: #edf2f7;
+        text-align: center;
+      }
+
+      .calc-guide .guide-priority-symbol {
+        display: block;
+        color: #294b68;
+        font-size: 26px;
+        font-weight: 700;
+      }
+
+      .calc-guide .guide-priority-label {
+        display: block;
+        color: #526475;
+        font-size: 14px;
+      }
+
+      .calc-guide .guide-priority-arrow {
+        flex-shrink: 0;
+        color: #647e94;
+        font-size: 24px;
+      }
+
+
+      /* 問題数・制限時間 */
+
+      .calc-guide .guide-summary {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .calc-guide .guide-summary-item {
+        padding: 12px 8px;
+        border: 1px solid #d8e1e9;
+        border-radius: 7px;
+        background: #f1f5f9;
+        text-align: center;
+      }
+
+      .calc-guide .guide-summary-label {
+        display: block;
+        color: #526475;
+        font-size: 14px;
+      }
+
+      .calc-guide .guide-summary-number {
+        color: #294b68;
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .calc-guide .guide-summary-unit {
+        margin-left: 4px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+
+      /* 練習問題への案内 */
+
+      .calc-guide .guide-footer {
+        margin: 20px 0 0;
+        padding: 4px 0;
+        font-size: 15px;
+        text-align: center;
+      }
+
+
+      /* =====================================================
+         5. 練習問題
+         ===================================================== */
 
       .calc-practice-page {
         text-align: center;
@@ -208,10 +472,14 @@
         min-width: 28px;
       }
 
+
+      /* 演算子を入力する空欄 */
+
       .calc-operator-slot {
         display: inline-flex;
         justify-content: center;
         align-items: center;
+        box-sizing: border-box;
         width: 56px;
         height: 56px;
         padding: 0;
@@ -228,15 +496,18 @@
         background: #f0f2f5;
       }
 
+      .calc-operator-slot.is-selected {
+        border-color: #777777;
+        background: #f5f6f8;
+      }
+
       .calc-operator-slot.is-active {
         border: 3px solid #3569a8;
         background: #edf4fc;
       }
 
-      .calc-operator-slot.is-selected {
-        border-color: #777777;
-        background: #f5f6f8;
-      }
+
+      /* 演算子の選択欄 */
 
       .calc-picker-label {
         margin: 20px 0 10px;
@@ -285,9 +556,55 @@
       }
 
 
-      /* -----------------------------------------------------
-         正解・解説
-      ----------------------------------------------------- */
+      /* =====================================================
+         6. 回答クリアボタン
+         ===================================================== */
+
+      .calc-clear-area {
+        display: flex;
+        justify-content: center;
+        margin: 14px auto 8px;
+      }
+
+      .calc-clear-button {
+        min-height: 40px;
+        padding: 8px 20px;
+        border: 1px solid #b8c3cd;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #526475;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .calc-clear-button:hover:not(:disabled) {
+        background: #eef3f8;
+        border-color: #8da6bd;
+      }
+
+      .calc-clear-button:active:not(:disabled) {
+        background: #e0e9f1;
+      }
+
+      .calc-clear-button:focus-visible {
+        outline: 2px solid #6488a6;
+        outline-offset: 3px;
+      }
+
+      .calc-clear-button:disabled {
+        background: #f7f7f7;
+        border-color: #dddddd;
+        color: #aaaaaa;
+        cursor: default;
+      }
+
+
+      /* =====================================================
+         7. 正解・解説・終了画面
+         ===================================================== */
 
       .calc-answer-page {
         text-align: center;
@@ -312,11 +629,11 @@
       }
 
 
-      /* -----------------------------------------------------
-         jsPsychのボタン
-      ----------------------------------------------------- */
+      /* =====================================================
+         8. jsPsychのボタン
+         ===================================================== */
 
-      .jspsych-btn {
+      #display_stage .jspsych-btn {
         margin: 24px 5px 10px;
         padding: 12px 28px;
         border: none;
@@ -327,16 +644,16 @@
         cursor: pointer;
       }
 
-      .jspsych-btn:hover {
+      #display_stage .jspsych-btn:hover {
         background: #c8dbee;
       }
 
 
-      /* -----------------------------------------------------
-         スマートフォン対応
-      ----------------------------------------------------- */
+      /* =====================================================
+         9. スマートフォン対応
+         ===================================================== */
 
-      @media (max-width: 600px) {
+      @media screen and (max-width: 600px) {
 
         .calc-task-page {
           padding: 24px 16px;
@@ -362,293 +679,14 @@
           font-size: 24px;
         }
 
-        .jspsych-btn {
+        #display_stage .jspsych-btn {
           padding: 11px 20px;
           font-size: 16px;
+          max-width: 100%;
         }
-      }
 
-    `;
 
-    document.head.appendChild(style);
-  }
-
-  
-      /* =====================================================
-         課題説明ページ専用デザイン
-         ===================================================== */
-
-      .calc-instruction-page.calc-guide {
-        max-width: 760px;
-        margin: 12px auto;
-        padding: 12px 20px;
-        font-size: 16px;
-        line-height: 1.8;
-        color: #303840;
-        text-align: left;
-      }
-
-      .calc-guide * {
-        box-sizing: border-box;
-      }
-
-      /* ページタイトル */
-
-      .calc-guide h1 {
-        margin: 0 0 18px;
-        padding-bottom: 14px;
-        border-bottom: 2px solid #b4cada;
-        color: #294b68;
-        font-size: 24px;
-        font-weight: 700;
-        text-align: center;
-      }
-
-      .calc-guide .guide-intro {
-        margin: 0 0 18px;
-        text-align: center;
-      }
-
-      /* =====================================================
-         問題の表示例
-         ===================================================== */
-
-      .calc-guide .guide-example {
-        margin-bottom: 20px;
-        padding: 18px 12px;
-        border: 1px solid #d8e1e9;
-        border-radius: 8px;
-        background: #f1f5f9;
-        text-align: center;
-      }
-
-      .calc-guide .guide-example-label {
-        margin: 0 0 12px;
-        color: #526475;
-        font-size: 14px;
-      }
-
-      .calc-guide .guide-equation {
-        display: flex;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        gap: 8px;
-        margin: 12px 0 18px;
-        font-size: 28px;
-        font-weight: 700;
-        white-space: nowrap;
-      }
-
-      .calc-guide .guide-slot {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        width: 44px;
-        height: 44px;
-        border: 2px solid #8896a2;
-        border-radius: 6px;
-        background: #ffffff;
-      }
-
-      .calc-guide .guide-slot-active {
-        border: 2px solid #3569a8;
-        background: #e3edf8;
-      }
-
-      .calc-guide .guide-action {
-        margin: 8px 0;
-        font-size: 14px;
-      }
-
-      .calc-guide .guide-arrow {
-        margin: 4px 0;
-        color: #647e94;
-        font-size: 24px;
-        line-height: 1.3;
-      }
-
-      /* 演算子の表示例 */
-
-      .calc-guide .guide-operators {
-        display: flex;
-        justify-content: center;
-        gap: 12px;
-        margin: 12px 0;
-      }
-
-      .calc-guide .guide-operator {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 46px;
-        height: 44px;
-        border: 1px solid #a4b3c0;
-        border-radius: 6px;
-        background: #ffffff;
-        color: #294b68;
-        font-size: 25px;
-        font-weight: 600;
-        line-height: 1;
-      }
-
-      /* クリアボタンの表示例 */
-
-      .calc-guide .guide-clear-example {
-        display: inline-block;
-        margin: 2px 0 0;
-        padding: 7px 18px;
-        border: 1px solid #b8c3cd;
-        border-radius: 6px;
-        background: #ffffff;
-        color: #526475;
-        font-size: 14px;
-      }
-
-      /* =====================================================
-         各説明カード
-         ===================================================== */
-
-      .calc-guide .guide-section {
-        margin: 0 0 16px;
-        border: 1px solid #d8e1e9;
-        border-radius: 8px;
-        background: #ffffff;
-        overflow: hidden;
-      }
-
-      .calc-guide .guide-heading {
-        margin: 0;
-        padding: 10px 16px;
-        border-bottom: 1px solid #d8e1e9;
-        background: #eef3f8;
-        color: #294b68;
-        font-size: 17px;
-        font-weight: 700;
-        text-align: left;
-      }
-
-      .calc-guide .guide-body {
-        padding: 14px 18px;
-      }
-
-      .calc-guide .guide-body p {
-        margin: 0 0 10px;
-      }
-
-      .calc-guide .guide-body p:last-child {
-        margin-bottom: 0;
-      }
-
-      .calc-guide .guide-body ul {
-        margin: 0;
-        padding-left: 1.3em;
-      }
-
-      .calc-guide .guide-body li {
-        margin: 0 0 8px;
-        padding-left: 2px;
-      }
-
-      .calc-guide .guide-body li:last-child {
-        margin-bottom: 0;
-      }
-
-      /* =====================================================
-         計算の優先順位
-         ===================================================== */
-
-      .calc-guide .guide-priority {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        margin: 0 0 14px;
-      }
-
-      .calc-guide .guide-priority-item {
-        flex: 1;
-        min-width: 0;
-        padding: 10px 8px;
-        border-radius: 6px;
-        background: #edf2f7;
-        text-align: center;
-      }
-
-      .calc-guide .guide-priority-symbol {
-        display: block;
-        color: #294b68;
-        font-size: 26px;
-        font-weight: 700;
-      }
-
-      .calc-guide .guide-priority-label {
-        display: block;
-        color: #526475;
-        font-size: 14px;
-      }
-
-      .calc-guide .guide-priority-arrow {
-        flex-shrink: 0;
-        color: #647e94;
-        font-size: 24px;
-      }
-
-      /* =====================================================
-         本番の問題数・制限時間
-         ===================================================== */
-
-      .calc-guide .guide-summary {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin-bottom: 14px;
-      }
-
-      .calc-guide .guide-summary-item {
-        padding: 12px 8px;
-        border: 1px solid #d8e1e9;
-        border-radius: 7px;
-        background: #f1f5f9;
-        text-align: center;
-      }
-
-      .calc-guide .guide-summary-label {
-        display: block;
-        color: #526475;
-        font-size: 14px;
-      }
-
-      .calc-guide .guide-summary-number {
-        color: #294b68;
-        font-size: 32px;
-        font-weight: 700;
-        line-height: 1.5;
-      }
-
-      .calc-guide .guide-summary-unit {
-        margin-left: 4px;
-        font-size: 16px;
-        font-weight: 600;
-      }
-
-      /* =====================================================
-         練習問題への案内
-         ===================================================== */
-
-      .calc-guide .guide-footer {
-        margin: 20px 0 0;
-        padding: 4px 0;
-        font-size: 15px;
-        text-align: center;
-      }
-
-      /* =====================================================
-         スマートフォン対応
-         ===================================================== */
-
-      @media screen and (max-width: 600px) {
+        /* 課題説明ページ */
 
         .calc-instruction-page.calc-guide {
           padding: 8px;
@@ -713,8 +751,42 @@
 
       }
 
+      @media screen and (max-width: 380px) {
+
+        .calc-practice-page {
+          padding: 18px 8px;
+        }
+
+        .calc-equation {
+          gap: 3px;
+          font-size: 21px;
+        }
+
+        .calc-number,
+        .calc-target {
+          min-width: 16px;
+        }
+
+        .calc-equals {
+          margin: 0 2px;
+        }
+
+        .calc-operator-slot {
+          width: 34px;
+          height: 38px;
+          font-size: 21px;
+        }
+
+      }
+
+    `;
+
+    document.head.appendChild(style);
+
+  }
 
 
+  
   // =========================================================
   // 5. 共通関数
   // =========================================================
