@@ -555,20 +555,24 @@
         font-weight: bold;
       }
 
-
       /* =====================================================
          6. 回答クリアボタン
          ===================================================== */
 
       .calc-clear-area {
         display: flex;
-        justify-content: center;
-        margin: 14px auto 8px;
+        justify-content: flex-end;
+        align-items: center;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 620px;
+        margin: 24px auto 0;
+        padding: 0 8px;
       }
 
       .calc-clear-button {
-        min-height: 40px;
-        padding: 8px 20px;
+        min-height: 44px;
+        padding: 8px 16px;
         border: 1px solid #b8c3cd;
         border-radius: 6px;
         background: #ffffff;
@@ -576,17 +580,18 @@
         font-size: 14px;
         font-weight: 500;
         font-family: inherit;
+        white-space: nowrap;
         cursor: pointer;
         transition: background-color 0.15s ease;
       }
 
       .calc-clear-button:hover:not(:disabled) {
-        background: #eef3f8;
+        background-color: #eef3f8;
         border-color: #8da6bd;
       }
 
       .calc-clear-button:active:not(:disabled) {
-        background: #e0e9f1;
+        background-color: #e0e9f1;
       }
 
       .calc-clear-button:focus-visible {
@@ -595,12 +600,54 @@
       }
 
       .calc-clear-button:disabled {
-        background: #f7f7f7;
+        background-color: #f7f7f7;
         border-color: #dddddd;
         color: #aaaaaa;
         cursor: default;
       }
 
+
+      /* クリアボタンと数式の間隔 */
+
+      #display_stage .calc-clear-area + .calc-equation {
+        margin-top: 14px;
+      }
+
+
+      /* 課題説明ページの表示例 */
+
+      .calc-guide .guide-example .calc-clear-area {
+        margin: 8px auto 0;
+        padding: 0;
+      }
+
+      .calc-guide .calc-clear-area .guide-clear-example {
+        margin: 0;
+        padding: 8px 16px;
+      }
+
+
+      /* スマートフォン対応 */
+
+      @media screen and (max-width: 600px) {
+
+        .calc-clear-area {
+          margin-top: 18px;
+          padding: 0 4px;
+        }
+
+        .calc-clear-button {
+          min-height: 44px;
+          padding: 8px 12px;
+          font-size: 13px;
+        }
+
+        #display_stage .calc-clear-area + .calc-equation {
+          margin-top: 12px;
+        }
+
+      }
+     
 
       /* =====================================================
          7. 正解・解説・終了画面
@@ -934,7 +981,7 @@
   }
 
 
-  // =========================================================
+   // =========================================================
   // 6. 練習問題の演算子選択機能
   // =========================================================
 
@@ -946,9 +993,11 @@
 
     slots.forEach(function (slot, index) {
 
-      const selectedOperator = practiceSelectedOperators[index];
+      const selectedOperator =
+        practiceSelectedOperators[index];
 
-      slot.textContent = displayOperator(selectedOperator);
+      slot.textContent =
+        displayOperator(selectedOperator);
 
       slot.classList.toggle(
         "is-selected",
@@ -996,17 +1045,21 @@
     }
 
 
+    // ---------------------------------------------------------
     // 空欄をクリックしたとき
+    // ---------------------------------------------------------
 
     equation.addEventListener("click", function (event) {
 
-      const slot = event.target.closest(".calc-operator-slot");
+      const slot =
+        event.target.closest(".calc-operator-slot");
 
       if (!slot) {
         return;
       }
 
-      activeSlotIndex = Number(slot.dataset.slot);
+      activeSlotIndex =
+        Number(slot.dataset.slot);
 
       renderPracticeSlots();
 
@@ -1015,7 +1068,9 @@
     });
 
 
+    // ---------------------------------------------------------
     // 演算子を選択したとき
+    // ---------------------------------------------------------
 
     picker.addEventListener("click", function (event) {
 
@@ -1027,26 +1082,37 @@
         return;
       }
 
-      if (activeSlotIndex < 0 || activeSlotIndex > 2) {
+      if (
+        activeSlotIndex < 0 ||
+        activeSlotIndex > 2
+      ) {
         return;
       }
 
-      const selectedOperator = choice.dataset.operator;
+      const selectedOperator =
+        choice.dataset.operator;
 
       if (!OPERATOR_DISPLAY[selectedOperator]) {
         return;
       }
 
+
+      // 選択した演算子を保存
+
       practiceSelectedOperators[activeSlotIndex] =
         selectedOperator;
 
+
       // 次の空欄をアクティブにする
 
-      activeSlotIndex = focusFirstBlankSlot();
+      activeSlotIndex =
+        focusFirstBlankSlot();
 
-      // 表示を更新
+
+      // 表示を更新する
 
       renderPracticeSlots();
+
 
       // 演算子選択欄を閉じる
 
@@ -1059,18 +1125,23 @@
     // 回答クリアボタン
     // ---------------------------------------------------------
 
-    const clearArea = document.createElement("div");
+    const clearArea =
+      document.createElement("div");
 
-    clearArea.className = "calc-clear-area";
+    clearArea.className =
+      "calc-clear-area";
 
 
-    const clearButton = document.createElement("button");
+    const clearButton =
+      document.createElement("button");
 
     clearButton.type = "button";
 
-    clearButton.className = "calc-clear-button";
+    clearButton.className =
+      "calc-clear-button";
 
-    clearButton.textContent = "回答をクリア";
+    clearButton.textContent =
+      "回答をクリア";
 
     clearButton.disabled = true;
 
@@ -1078,19 +1149,24 @@
     clearArea.appendChild(clearButton);
 
 
-    // 演算子一覧の下に配置
+    // ---------------------------------------------------------
+    // 数式の右上にクリアボタンを配置
+    // ---------------------------------------------------------
 
-    picker.insertAdjacentElement(
-      "afterend",
+    equation.insertAdjacentElement(
+      "beforebegin",
       clearArea
     );
 
 
+    // ---------------------------------------------------------
     // ボタンの有効・無効を更新
+    // ---------------------------------------------------------
 
     function updateClearButton() {
 
-      clearButton.disabled = countSelected() === 0;
+      clearButton.disabled =
+        countSelected() === 0;
 
     }
 
@@ -1103,13 +1179,17 @@
     );
 
 
+    // ---------------------------------------------------------
     // クリアボタンを押した場合
+    // ---------------------------------------------------------
 
     clearButton.addEventListener("click", function () {
 
+
       // すべての演算子を消去
 
-      practiceSelectedOperators = ["", "", ""];
+      practiceSelectedOperators =
+        ["", "", ""];
 
 
       // 最初の空欄を選択状態にする
@@ -1129,9 +1209,10 @@
 
       // エラーメッセージを消去
 
-      const errorMessage = document.getElementById(
-        "calc-practice-error"
-      );
+      const errorMessage =
+        document.getElementById(
+          "calc-practice-error"
+        );
 
       if (errorMessage) {
 
@@ -1142,9 +1223,10 @@
 
       // 最初の空欄にフォーカス
 
-      const firstSlot = equation.querySelector(
-        '.calc-operator-slot[data-slot="0"]'
-      );
+      const firstSlot =
+        equation.querySelector(
+          '.calc-operator-slot[data-slot="0"]'
+        );
 
       if (firstSlot) {
 
@@ -1153,17 +1235,22 @@
       }
 
 
+      // クリアボタンを無効化
+
       updateClearButton();
 
     });
 
+
+    // ---------------------------------------------------------
+    // 初期表示
+    // ---------------------------------------------------------
 
     renderPracticeSlots();
 
     updateClearButton();
 
   }
-
 
   // =========================================================
   // 7. 練習問題の回答チェック
@@ -1307,6 +1394,20 @@
             問題の表示例
           </p>
 
+
+          <!-- 回答クリアボタンの表示例 -->
+
+          <div class="calc-clear-area">
+
+            <span class="guide-clear-example">
+              回答をクリア
+            </span>
+
+          </div>
+
+
+          <!-- 数式の表示例 -->
+
           <div class="guide-equation"
                aria-label="2、空欄、3、空欄、4、空欄、5、イコール5">
 
@@ -1330,13 +1431,18 @@
 
           </div>
 
+
           <p class="guide-action">
             空欄をクリックして演算子を選択
           </p>
 
+
           <div class="guide-arrow" aria-hidden="true">
             ↓
           </div>
+
+
+          <!-- 演算子一覧の表示例 -->
 
           <div class="guide-operators">
 
@@ -1350,12 +1456,7 @@
 
           </div>
 
-          <span class="guide-clear-example">
-            回答をクリア
-          </span>
-
         </div>
-
 
         <!-- =============================================
              1. 回答方法
