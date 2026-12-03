@@ -178,6 +178,321 @@
     style.id = "calc-task-styles";
 
     style.textContent = `
+    
+      /* =========================================
+         本番前のルール確認ページ
+         ========================================= */
+
+      .calc-rule-review {
+        width: 100%;
+        max-width: 760px;
+        margin: 12px auto 0;
+        padding: 0;
+        box-sizing: border-box;
+        text-align: left;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #303840;
+      }
+
+      .calc-rule-review * {
+        box-sizing: border-box;
+      }
+
+      /* ページタイトル */
+
+      .calc-rule-review .rule-title {
+        margin: 0 0 22px;
+        padding: 0 0 14px;
+        border-bottom: 2px solid #b4cada;
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        color: #294b68;
+      }
+
+      /* =========================================
+         問題数・制限時間
+         ========================================= */
+
+      .calc-rule-review .rule-summary {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .calc-rule-review .rule-summary-item {
+        padding: 12px 10px;
+        background: #f1f5f9;
+        border: 1px solid #d8e1e9;
+        border-radius: 8px;
+        text-align: center;
+      }
+
+      .calc-rule-review .rule-summary-label {
+        display: block;
+        margin-bottom: 2px;
+        font-size: 14px;
+        color: #49647b;
+      }
+
+      .calc-rule-review .rule-summary-number {
+        font-size: 32px;
+        line-height: 1.4;
+        font-weight: 700;
+        color: #294b68;
+      }
+
+      .calc-rule-review .rule-summary-unit {
+        margin-left: 5px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      /* =========================================
+         ルールごとのカード
+         ========================================= */
+
+      .calc-rule-review .rule-section {
+        margin: 0 0 16px;
+        border: 1px solid #d8e1e9;
+        border-radius: 8px;
+        background: #ffffff;
+        overflow: hidden;
+      }
+
+      /* 各カードの見出し */
+
+      .calc-rule-review .rule-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        padding: 10px 16px;
+        background: #eef3f8;
+        border-bottom: 1px solid #d8e1e9;
+        font-size: 17px;
+        font-weight: 700;
+        color: #294b68;
+        text-align: left;
+      }
+
+      .calc-rule-review .rule-icon {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* カード内部 */
+
+      .calc-rule-review .rule-body {
+        padding: 12px 18px 14px;
+      }
+
+      .calc-rule-review .rule-body p {
+        margin: 0 0 10px;
+      }
+
+      .calc-rule-review .rule-body ul {
+        margin: 0;
+        padding-left: 1.3em;
+      }
+
+      .calc-rule-review .rule-body li {
+        margin: 0 0 7px;
+        padding-left: 2px;
+      }
+
+      .calc-rule-review .rule-body li:last-child {
+        margin-bottom: 0;
+      }
+
+      .calc-rule-review strong {
+        font-weight: 700;
+      }
+
+      /* =========================================
+         演算子の表示
+         ========================================= */
+
+      .calc-rule-review .rule-operators {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 12px 0 16px;
+      }
+
+      .calc-rule-review .rule-operator {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid #b5c7d8;
+        border-radius: 6px;
+        background: #ffffff;
+        font-size: 25px;
+        font-weight: 600;
+        line-height: 1;
+        color: #294b68;
+      }
+
+      /* =========================================
+         ページ下部の案内
+         ========================================= */
+
+      .calc-rule-review .rule-footer {
+        margin: 20px 0 0;
+        padding: 4px 8px;
+        text-align: center;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .calc-rule-review .rule-footer p {
+        margin: 0;
+      }
+
+      /* =========================================
+         教示文確認ボタン
+         ========================================= */
+
+      #display_stage.calc-rule-review-active
+      #jspsych-html-button-response-btngroup {
+        display: flex;
+        justify-content: center;
+        margin-top: 24px;
+      }
+
+      #display_stage.calc-rule-review-active .jspsych-btn {
+        margin: 0;
+        padding: 11px 28px;
+        background-color: #e8f1fb;
+        border: 1px solid #a9c3df;
+        border-radius: 7px;
+        color: #23486b;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      #display_stage.calc-rule-review-active .jspsych-btn:hover {
+        background-color: #d5e6f7;
+      }
+            /* =========================================
+         回答クリアボタン
+         ========================================= */
+
+      .calc-clear-area {
+        display: flex;
+        justify-content: center;
+        margin: 14px 0 8px;
+      }
+
+      .calc-clear-button {
+        min-height: 40px;
+        padding: 8px 20px;
+        border: 1px solid #b8c3cd;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #526475;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .calc-clear-button:hover:not(:disabled) {
+        background-color: #eef3f8;
+        border-color: #8da6bd;
+      }
+
+      .calc-clear-button:active:not(:disabled) {
+        background-color: #e0e9f1;
+      }
+
+      .calc-clear-button:focus-visible {
+        outline: 2px solid #6488a6;
+        outline-offset: 3px;
+      }
+
+      .calc-clear-button:disabled {
+        background-color: #f7f7f7;
+        border-color: #dddddd;
+        color: #aaaaaa;
+        cursor: default;
+      }
+
+      /* =========================================
+         スマートフォン対応
+         ========================================= */
+
+      @media screen and (max-width: 600px) {
+
+        .calc-rule-review {
+          margin-top: 4px;
+          font-size: 15px;
+          line-height: 1.75;
+        }
+
+        .calc-rule-review .rule-title {
+          font-size: 21px;
+          margin-bottom: 16px;
+          padding-bottom: 10px;
+        }
+
+        .calc-rule-review .rule-summary {
+          gap: 10px;
+          margin-bottom: 18px;
+        }
+
+        .calc-rule-review .rule-summary-number {
+          font-size: 28px;
+        }
+
+        .calc-rule-review .rule-heading {
+          padding: 9px 12px;
+          font-size: 16px;
+        }
+
+        .calc-rule-review .rule-body {
+          padding: 12px;
+        }
+
+        .calc-rule-review .rule-section {
+          margin-bottom: 12px;
+        }
+
+        .calc-rule-review .rule-operators {
+          gap: 10px;
+        }
+
+        .calc-rule-review .rule-operator {
+          width: 40px;
+          height: 40px;
+          font-size: 23px;
+        }
+
+        .calc-rule-review .rule-footer {
+          font-size: 14px;
+        }
+
+        #display_stage.calc-rule-review-active .jspsych-btn {
+          padding: 11px 20px;
+          font-size: 15px;
+          max-width: 100%;
+        }
+
+      }
+
 
       html,
       body {
@@ -825,7 +1140,7 @@
   // 演算子選択機能
   // ---------------------------------------------------------
 
-  function bindOperatorPicker(form) {
+  function bindOperatorPicker(form, responseHistory) {
 
     var selectedField = null;
 
@@ -962,6 +1277,9 @@
 
         field.value = operator.value;
 
+        // 一度でも演算子を選択したことを記録
+        responseHistory.everSelected = true;
+
         field.dispatchEvent(
           new Event("change", { bubbles: true })
         );
@@ -997,6 +1315,165 @@
 
     });
 
+        // ---------------------------------------------------------
+    // 回答クリアボタン
+    // ---------------------------------------------------------
+
+    var clearArea = document.createElement("div");
+
+    clearArea.className = "calc-clear-area";
+
+    var clearButton = document.createElement("button");
+
+    clearButton.type = "button";
+
+    clearButton.className = "calc-clear-button";
+
+    clearButton.textContent = "回答をクリア";
+
+    clearButton.disabled = true;
+
+    clearArea.appendChild(clearButton);
+
+
+    // 演算子一覧の下にボタンを配置
+
+    var operatorList = form.querySelector(
+      ".calc-operator-list"
+    );
+
+    if (operatorList) {
+
+      operatorList.insertAdjacentElement(
+        "afterend",
+        clearArea
+      );
+
+    }
+
+
+    // ボタンの有効・無効を更新
+
+    function updateClearButton() {
+
+      clearButton.disabled =
+        countSelected(getSelectedOperators(form)) === 0;
+
+    }
+
+
+    // 演算子の変更を監視
+
+    ["op1", "op2", "op3"].forEach(function (name) {
+
+      var field = form.elements.namedItem(name);
+
+      if (field) {
+
+        field.addEventListener(
+          "change",
+          updateClearButton
+        );
+
+      }
+
+    });
+
+
+    // クリアボタンを押したとき
+
+    clearButton.addEventListener("click", function () {
+
+      // 制限時間終了後は操作できない
+
+      if (mainTimeExpired) {
+        return;
+      }
+
+      if (
+        mainDeadline !== null &&
+        Date.now() >= mainDeadline
+      ) {
+
+        forceFinishMainTask();
+
+        return;
+
+      }
+
+
+      // すべて未選択の場合は処理しない
+
+      if (
+        countSelected(getSelectedOperators(form)) === 0
+      ) {
+        return;
+      }
+
+
+      // クリア履歴を記録
+
+      responseHistory.clearCount += 1;
+
+      responseHistory.everSelected = true;
+
+
+      // 選択済みの演算子をすべて消去
+
+      ["op1", "op2", "op3"].forEach(function (name) {
+
+        var field = form.elements.namedItem(name);
+
+        if (field) {
+
+          field.value = "";
+
+          field.dispatchEvent(
+            new Event("change", { bubbles: true })
+          );
+
+        }
+
+      });
+
+
+      // 最初の空欄を選択状態にする
+
+      selectedField = "op1";
+
+
+      // 画面上の演算子を更新
+
+      slots.forEach(updateSlotDisplay);
+
+
+      // 最初の空欄にフォーカス
+
+      if (slots[0]) {
+
+        slots[0].focus();
+
+      }
+
+
+      // 案内メッセージ
+
+      if (status) {
+
+        status.textContent =
+          "回答をクリアしました。演算子を選択してください。";
+
+      }
+
+
+      // ボタンを無効化
+
+      updateClearButton();
+
+    });
+
+
+    updateClearButton();
 
     return {
 
@@ -1472,6 +1949,7 @@
   };
 
 
+ 
   // =========================================================
   // 10. 2ページ目：ルールの再確認
   // =========================================================
@@ -1482,63 +1960,226 @@
 
     stimulus: `
 
-      <div class="calc-instruction">
+      <div class="calc-rule-review">
 
-        <h2>本番前のルール確認</h2>
+        <h2 class="rule-title">
+          本番前のルール確認（再掲）
+        </h2>
 
-        <ul>
 
-          <li>
-            空欄をクリックし、＋、－、×、÷から演算子を選択します。
-          </li>
+        <!-- =====================================
+             問題数・制限時間
+             ===================================== -->
 
-          <li>
-            同じ演算子は複数回使えますが、
-            3つすべてを同じ演算子にはできません。
-          </li>
+        <div class="rule-summary">
 
-          <li>
-            掛け算・割り算を先に計算し、
-            同じ優先順位の計算は左から行います。
-          </li>
+          <div class="rule-summary-item">
 
-          <li>
-            すべて未選択ならスキップできます。
-            1つまたは2つだけ選択して進む場合は確認画面が表示されます。
-          </li>
+            <span class="rule-summary-label">
+              問題数
+            </span>
 
-          <li>
-            次へ進んだ問題には戻れません。
-          </li>
+            <span class="rule-summary-number">
+              ${TOTAL_MAIN_QUESTIONS}
+            </span>
 
-          <li>
-            本番は全20問・制限時間10分です。
-            残り時間は画面に表示されません。
-          </li>
+            <span class="rule-summary-unit">問</span>
 
-          <li>
-            制限時間が終了した場合は、
-            その時点で表示されている問題の回答を確定し、課題を終了します。
-          </li>
+          </div>
 
-        </ul>
+          <div class="rule-summary-item">
 
-        <p>
-          <strong>
-            次のページに表示される教示文を確認してから、
+            <span class="rule-summary-label">
+              制限時間
+            </span>
+
+            <span class="rule-summary-number">
+              ${TASK_TIME_LIMIT_MS / 60000}
+            </span>
+
+            <span class="rule-summary-unit">分</span>
+
+          </div>
+
+        </div>
+
+
+        <!-- =====================================
+             1. 回答方法
+             ===================================== -->
+
+        <section class="rule-section">
+
+          <h3 class="rule-heading">
+
+            <svg class="rule-icon"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+              <rect x="4" y="2"
+                    width="16" height="20" rx="2"/>
+
+              <path d="M8 6h8
+                       M8 11h2 M14 11h2
+                       M8 15h2 M14 15h2
+                       M8 19h2 M14 19h2"/>
+
+            </svg>
+
+            1．回答方法
+
+          </h3>
+
+          <div class="rule-body">
+
+            <p>
+              空欄をクリックし、以下の4種類の演算子から選択します。
+            </p>
+
+            <div class="rule-operators"
+                 aria-label="足し算、引き算、掛け算、割り算">
+
+              <span class="rule-operator">＋</span>
+              <span class="rule-operator">－</span>
+              <span class="rule-operator">×</span>
+              <span class="rule-operator">÷</span>
+
+            </div>
+
+            <ul>
+
+              <li>
+                同じ演算子は複数回使えますが、
+                <strong>3つすべてを同じ演算子にはできません。</strong>
+              </li>
+
+              <li>
+                掛け算・割り算を先に計算し、
+                同じ優先順位の計算は左から行います。
+              </li>
+
+              <li>
+              <strong>「回答をクリア」</strong>を押すと、
+              選択した演算子をすべて未選択の状態に戻せます。
+              </li>
+
+            </ul>
+
+          </div>
+
+        </section>
+
+
+        <!-- =====================================
+             2. 問題の進め方
+             ===================================== -->
+
+        <section class="rule-section">
+
+          <h3 class="rule-heading">
+
+            <svg class="rule-icon"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+              <path d="M3 6l2 2 4-4 M12 6h9
+                       M3 12l2 2 4-4 M12 12h9
+                       M3 18l2 2 4-4 M12 18h9"/>
+
+            </svg>
+
+            2．問題の進め方
+
+          </h3>
+
+          <div class="rule-body">
+
+            <ul>
+
+              <li>
+                すべて未選択の場合は、スキップできます。
+              </li>
+
+              <li>
+                スキップする場合や、
+                一部だけ選択して進む場合は確認画面が表示されます。
+              </li>
+
+              <li>
+                <strong>次へ進んだ問題には戻れません。</strong>
+              </li>
+
+            </ul>
+
+          </div>
+
+        </section>
+
+
+        <!-- =====================================
+             3. 時間制限について
+             ===================================== -->
+
+        <section class="rule-section">
+
+          <h3 class="rule-heading">
+
+            <svg class="rule-icon"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 2"/>
+
+            </svg>
+
+            3．時間制限について
+
+          </h3>
+
+          <div class="rule-body">
+
+            <ul>
+
+              <li>
+                残り時間は画面に表示されません。
+              </li>
+
+              <li>
+                制限時間に達すると、
+                その時点の問題の回答が確定され、課題が終了します。
+              </li>
+
+              <li>
+                <strong>最初の本番問題が表示された時点から</strong>
+                時間の計測が始まります。
+              </li>
+
+            </ul>
+
+          </div>
+
+        </section>
+
+
+        <!-- =====================================
+             次のページへの案内
+             ===================================== -->
+
+        <div class="rule-footer">
+
+          <p>
+            次のページの教示文を確認してから、
             本番課題に取り組んでください。
-          </strong>
-        </p>
+          </p>
 
-        <p>
-          制限時間の計測は、最初の本番問題が表示された時点から始まります。
-        </p>
+        </div>
 
       </div>
 
     `,
 
-    choices: ["教示文を確認する"],
+    choices: ["教示文を確認する →"],
 
     data: {
 
@@ -1546,9 +2187,40 @@
 
       condition: CONDITION
 
+    },
+
+
+    // ルール確認ページの表示時
+
+    on_load: function () {
+
+      var stage = document.getElementById("display_stage");
+
+      if (stage) {
+
+        stage.classList.add("calc-rule-review-active");
+
+      }
+
+    },
+
+
+    // ルール確認ページの終了時
+
+    on_finish: function () {
+
+      var stage = document.getElementById("display_stage");
+
+      if (stage) {
+
+        stage.classList.remove("calc-rule-review-active");
+
+      }
+
     }
 
   };
+
 
 
   // =========================================================
@@ -1660,6 +2332,18 @@
 
     `;
 
+    // ------------------------------------------
+    // 問題ごとの回答操作履歴
+    // ------------------------------------------
+
+    var responseHistory = {
+
+      clearCount: 0,
+
+      everSelected: false
+
+    };
+
 
     var responseConfirmationConfirmed = false;
 
@@ -1720,7 +2404,7 @@
 
 
         var operatorPicker =
-          bindOperatorPicker(form);
+          bindOperatorPicker(form, responseHistory);
 
 
         // 最初の問題が表示された時点でタイマー開始
@@ -2011,28 +2695,48 @@
         }
 
 
-        // ------------------------------------------
+                // ------------------------------------------
         // 3. 分母に含める問題か判定
         // ------------------------------------------
 
-        // 完答：含める
-        // 部分回答：含める
-        // 確定したスキップ：含める
-        // 時間切れ時に1つ以上選択：含める
-        // 時間切れ時に全て未選択：含めない
+        // クリア回数
+
+        var clearCount =
+          responseHistory.clearCount;
+
+
+        // 一度でも演算子を選択したか
+
+        var everSelected = (
+          responseHistory.everSelected ||
+          selectedCount > 0
+        );
+
+
+        // クリア後、すべて未選択の状態で
+        // 回答が終了したか
+
+        var clearedWithoutResponse = (
+          clearCount > 0 &&
+          selectedCount === 0
+        );
+
+
+        // 正答率の分母に含める条件
+        //
+        // ① 演算子を1つ以上選択している
+        // ② スキップを確定している
+        // ③ クリアボタンを1回以上押している
+        //
+        // 時間切れの場合も同様に判定する
 
         var countedAsAttempted = (
 
-          responseStatus === "complete_response" ||
-
-          responseStatus === "partial_response" ||
+          selectedCount > 0 ||
 
           responseStatus === "skipped_by_participant" ||
 
-          (
-            responseStatus === "timeout_interrupted" &&
-            selectedCount > 0
-          )
+          clearCount > 0
 
         );
 
@@ -2064,38 +2768,84 @@
 
         data.selected_operator_count = selectedCount;
 
+        // クリアボタンの使用回数
 
-        // ------------------------------------------
+        data.clear_count = clearCount;
+
+
+        // 一度でも演算子を選択したか
+
+        data.ever_selected =
+          everSelected ? 1 : 0;
+
+
+        // クリア後、すべて未選択で終了したか
+
+        data.cleared_without_response =
+          clearedWithoutResponse ? 1 : 0;
+
+
+                // ------------------------------------------
         // 6. 回答状態
         // ------------------------------------------
 
         data.response_status = responseStatus;
 
+
+        // 正答率の分母に含めるか
+
         data.counted_as_attempted =
           countedAsAttempted ? 1 : 0;
 
+
+        // 一度でも演算子を選択したか
+
         data.is_attempted =
-          selectedCount > 0 ? 1 : 0;
+          everSelected ? 1 : 0;
+
+
+        // 有効な完答
+        // 時間切れでも3つすべて選択していれば
+        // 有効な完答として扱う
 
         data.valid_complete_response =
-          responseStatus === "complete_response" ? 1 : 0;
+          validComplete ? 1 : 0;
+
+
+        // 部分回答
+        // クリア後に未選択のまま時間切れとなった
+        // 問題も未完答として扱う
 
         data.incomplete_response = (
 
-          responseStatus === "partial_response" ||
+          (
+            selectedCount > 0 &&
+            selectedCount < 3
+          ) ||
 
           (
-            responseStatus === "timeout_interrupted" &&
-            selectedCount > 0
+            clearedWithoutResponse &&
+            responseStatus !== "skipped_by_participant"
           )
 
         ) ? 1 : 0;
 
+
+        // スキップを確定したか
+
         data.skipped_by_participant =
-          responseStatus === "skipped_by_participant" ? 1 : 0;
+          responseStatus === "skipped_by_participant"
+            ? 1
+            : 0;
+
+
+        // 3つすべてが同じ演算子か
 
         data.all_same_operator =
           allSame ? 1 : 0;
+
+
+        // 確認画面で続行を選択したか
 
         data.response_confirmation_confirmed =
           responseConfirmationConfirmed ? 1 : 0;
@@ -2290,6 +3040,12 @@
 
             selected_operator_count: 0,
 
+                        clear_count: 0,
+
+            ever_selected: 0,
+
+            cleared_without_response: 0,
+
             response_status: "not_presented",
 
             response_time_ms: null,
@@ -2337,6 +3093,15 @@
 
           selected_operator_count:
             row.selected_operator_count,
+          
+          clear_count:
+            row.clear_count || 0,
+
+          ever_selected:
+            row.ever_selected || 0,
+
+          cleared_without_response:
+            row.cleared_without_response || 0,
 
           response_status:
             row.response_status,
@@ -2563,6 +3328,35 @@
       incomplete_response_count:
         partialTrials.length,
 
+            // クリアボタンを押した総回数
+
+      total_clear_count:
+        allTrials.reduce(function (sum, row) {
+
+          return sum + (row.clear_count || 0);
+
+        }, 0),
+
+
+      // 1回以上クリアした問題数
+
+      cleared_question_count:
+        allTrials.filter(function (row) {
+
+          return row.clear_count > 0;
+
+        }).length,
+
+
+      // クリア後、未選択のまま終了した問題数
+
+      cleared_without_response_count:
+        allTrials.filter(function (row) {
+
+          return row.cleared_without_response === 1;
+
+        }).length,
+
       // 正答率の分母
 
       accuracy_denominator:
@@ -2598,7 +3392,7 @@
 
     return {
 
-      schema_version: "1.0",
+      schema_version: "1.1",
 
       task_name: "calculation_task",
 
