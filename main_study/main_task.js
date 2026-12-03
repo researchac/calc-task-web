@@ -1960,6 +1960,420 @@
 
     stimulus: `
 
+      <style>
+
+        /* =========================================
+           ルール確認ページ全体
+           ========================================= */
+
+        .calc-rule-review {
+          width: 100%;
+          max-width: 760px;
+          margin: 12px auto 0;
+          padding: 0;
+          box-sizing: border-box;
+          text-align: left;
+          font-size: 16px;
+          line-height: 1.8;
+          color: #303840;
+        }
+
+        .calc-rule-review * {
+          box-sizing: border-box;
+        }
+
+
+        /* =========================================
+           ページタイトル
+           ========================================= */
+
+        .calc-rule-review .rule-title {
+          margin: 0 0 22px;
+          padding: 0 0 14px;
+          border-bottom: 2px solid #b4cada;
+          text-align: center;
+          font-size: 24px;
+          font-weight: 700;
+          color: #294b68;
+        }
+
+
+        /* =========================================
+           問題数・制限時間
+           ========================================= */
+
+        .calc-rule-review .rule-summary {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 14px;
+          margin-bottom: 14px;
+        }
+
+        .calc-rule-review .rule-summary-item {
+          padding: 12px 10px;
+          background: #f1f5f9;
+          border: 1px solid #d8e1e9;
+          border-radius: 8px;
+          text-align: center;
+        }
+
+        .calc-rule-review .rule-summary-label {
+          display: block;
+          margin-bottom: 2px;
+          font-size: 14px;
+          color: #49647b;
+        }
+
+        .calc-rule-review .rule-summary-number {
+          font-size: 32px;
+          line-height: 1.4;
+          font-weight: 700;
+          color: #294b68;
+        }
+
+        .calc-rule-review .rule-summary-unit {
+          margin-left: 5px;
+          font-size: 16px;
+          font-weight: 600;
+        }
+
+
+        /* =========================================
+           正解の存在について
+           ========================================= */
+
+        .calc-rule-review .rule-solvability {
+          margin: 0 0 22px;
+          padding: 0 8px;
+          font-size: 15px;
+          line-height: 1.8;
+          text-align: center;
+          color: #303840;
+        }
+
+
+        /* =========================================
+           各ルールのカード
+           ========================================= */
+
+        .calc-rule-review .rule-section {
+          margin: 0 0 16px;
+          border: 1px solid #d8e1e9;
+          border-radius: 8px;
+          background: #ffffff;
+          overflow: hidden;
+        }
+
+        .calc-rule-review .rule-heading {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin: 0;
+          padding: 10px 16px;
+          background: #eef3f8;
+          border-bottom: 1px solid #d8e1e9;
+          font-size: 17px;
+          font-weight: 700;
+          color: #294b68;
+          text-align: left;
+        }
+
+        .calc-rule-review .rule-icon {
+          flex-shrink: 0;
+          width: 20px;
+          height: 20px;
+          stroke: currentColor;
+          fill: none;
+          stroke-width: 1.7;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+
+        .calc-rule-review .rule-body {
+          padding: 12px 18px 14px;
+        }
+
+        .calc-rule-review .rule-body p {
+          margin: 0 0 10px;
+        }
+
+        .calc-rule-review .rule-body ul {
+          margin: 0;
+          padding-left: 1.3em;
+        }
+
+        .calc-rule-review .rule-body li {
+          margin: 0 0 7px;
+          padding-left: 2px;
+        }
+
+        .calc-rule-review .rule-body li:last-child {
+          margin-bottom: 0;
+        }
+
+        .calc-rule-review strong {
+          font-weight: 700;
+        }
+
+
+        /* =========================================
+           演算子の表示例
+           ========================================= */
+
+        .calc-rule-review .rule-operators {
+          display: flex;
+          justify-content: center;
+          gap: 12px;
+          margin: 12px 0 16px;
+        }
+
+        .calc-rule-review .rule-operator {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 44px;
+          height: 44px;
+          border: 1px solid #b5c7d8;
+          border-radius: 6px;
+          background: #ffffff;
+          font-size: 25px;
+          font-weight: 600;
+          line-height: 1;
+          color: #294b68;
+        }
+
+
+        /* =========================================
+           回答クリアボタンの説明
+           ========================================= */
+
+        .calc-rule-review .rule-clear-guide {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          margin-top: 16px;
+          padding-top: 14px;
+          border-top: 1px solid #d8e1e9;
+        }
+
+        .calc-rule-review .rule-clear-example {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          min-height: 40px;
+          padding: 8px 20px;
+          border: 1px solid #b8c3cd;
+          border-radius: 6px;
+          background: #ffffff;
+          color: #526475;
+          font-size: 14px;
+          font-weight: 500;
+          white-space: nowrap;
+          cursor: default;
+        }
+
+        .calc-rule-review .rule-body .rule-clear-description {
+          flex: 1;
+          margin: 0;
+          font-size: 15px;
+          line-height: 1.7;
+        }
+
+
+        /* =========================================
+           計算の優先順位
+           ========================================= */
+
+        .calc-rule-review .rule-priority {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 12px;
+          margin: 0 0 14px;
+        }
+
+        .calc-rule-review .rule-priority-item {
+          flex: 1;
+          min-width: 0;
+          padding: 10px 8px;
+          border-radius: 6px;
+          background: #edf2f7;
+          text-align: center;
+        }
+
+        .calc-rule-review .rule-priority-symbol {
+          display: block;
+          color: #294b68;
+          font-size: 26px;
+          font-weight: 700;
+          line-height: 1.5;
+        }
+
+        .calc-rule-review .rule-priority-label {
+          display: block;
+          color: #526475;
+          font-size: 14px;
+        }
+
+        .calc-rule-review .rule-priority-arrow {
+          flex-shrink: 0;
+          color: #647e94;
+          font-size: 24px;
+        }
+
+
+        /* =========================================
+           ページ下部の案内
+           ========================================= */
+
+        .calc-rule-review .rule-footer {
+          margin: 20px 0 0;
+          padding: 4px 8px;
+          text-align: center;
+          font-size: 15px;
+          line-height: 1.8;
+        }
+
+        .calc-rule-review .rule-footer p {
+          margin: 0;
+        }
+
+
+        /* =========================================
+           教示文確認ボタン
+           ========================================= */
+
+        #display_stage.calc-rule-review-active
+        #jspsych-html-button-response-btngroup {
+          display: flex;
+          justify-content: center;
+          margin-top: 24px;
+        }
+
+        #display_stage.calc-rule-review-active .jspsych-btn {
+          margin: 0;
+          padding: 11px 28px;
+          background-color: #e8f1fb;
+          border: 1px solid #a9c3df;
+          border-radius: 7px;
+          color: #23486b;
+          font-size: 16px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: background-color 0.2s ease;
+        }
+
+        #display_stage.calc-rule-review-active .jspsych-btn:hover {
+          background-color: #d5e6f7;
+        }
+
+
+        /* =========================================
+           スマートフォン対応
+           ========================================= */
+
+        @media screen and (max-width: 600px) {
+
+          .calc-rule-review {
+            margin-top: 4px;
+            font-size: 15px;
+            line-height: 1.75;
+          }
+
+          .calc-rule-review .rule-title {
+            font-size: 21px;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+          }
+
+          .calc-rule-review .rule-summary {
+            gap: 10px;
+            margin-bottom: 12px;
+          }
+
+          .calc-rule-review .rule-summary-number {
+            font-size: 28px;
+          }
+
+          .calc-rule-review .rule-solvability {
+            margin-bottom: 18px;
+            font-size: 14px;
+          }
+
+          .calc-rule-review .rule-heading {
+            padding: 9px 12px;
+            font-size: 16px;
+          }
+
+          .calc-rule-review .rule-body {
+            padding: 12px;
+          }
+
+          .calc-rule-review .rule-section {
+            margin-bottom: 12px;
+          }
+
+          .calc-rule-review .rule-operators {
+            gap: 10px;
+          }
+
+          .calc-rule-review .rule-operator {
+            width: 40px;
+            height: 40px;
+            font-size: 23px;
+          }
+
+          .calc-rule-review .rule-clear-guide {
+            gap: 10px;
+          }
+
+          .calc-rule-review .rule-clear-example {
+            padding: 7px 12px;
+            font-size: 13px;
+          }
+
+          .calc-rule-review .rule-body .rule-clear-description {
+            font-size: 14px;
+          }
+
+          .calc-rule-review .rule-priority {
+            gap: 8px;
+          }
+
+          .calc-rule-review .rule-priority-symbol {
+            font-size: 24px;
+          }
+
+          .calc-rule-review .rule-footer {
+            font-size: 14px;
+          }
+
+          #display_stage.calc-rule-review-active .jspsych-btn {
+            padding: 11px 20px;
+            font-size: 15px;
+            max-width: 100%;
+          }
+
+        }
+
+
+        @media screen and (max-width: 380px) {
+
+          .calc-rule-review .rule-clear-guide {
+            flex-direction: column;
+            align-items: center;
+          }
+
+          .calc-rule-review .rule-body .rule-clear-description {
+            text-align: center;
+          }
+
+        }
+
+      </style>
+
+
       <div class="calc-rule-review">
 
         <h2 class="rule-title">
@@ -1983,7 +2397,9 @@
               ${TOTAL_MAIN_QUESTIONS}
             </span>
 
-            <span class="rule-summary-unit">問</span>
+            <span class="rule-summary-unit">
+              問
+            </span>
 
           </div>
 
@@ -1997,11 +2413,23 @@
               ${TASK_TIME_LIMIT_MS / 60000}
             </span>
 
-            <span class="rule-summary-unit">分</span>
+            <span class="rule-summary-unit">
+              分
+            </span>
 
           </div>
 
         </div>
+
+
+        <!-- =====================================
+             正解の存在について
+             ===================================== -->
+
+        <p class="rule-solvability">
+          すべての問題には、計算上のルールを満たす
+          正解が存在します。
+        </p>
 
 
         <!-- =====================================
@@ -2033,7 +2461,8 @@
           <div class="rule-body">
 
             <p>
-              空欄をクリックし、以下の4種類の演算子から選択します。
+              空欄をクリックし、
+              以下の4種類の演算子から選択します。
             </p>
 
             <div class="rule-operators"
@@ -2054,13 +2483,112 @@
               </li>
 
               <li>
-                掛け算・割り算を先に計算し、
-                同じ優先順位の計算は左から行います。
+                数字の順序は変更できません。
+                括弧も使用できません。
+              </li>
+
+            </ul>
+
+
+            <!-- 回答クリアボタンの説明 -->
+
+            <div class="rule-clear-guide">
+
+              <span class="rule-clear-example">
+                回答をクリア
+              </span>
+
+              <p class="rule-clear-description">
+                選択した演算子をすべて
+                未選択の状態に戻せます。
+              </p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =====================================
+             2. 計算上のルール
+             ===================================== -->
+
+        <section class="rule-section">
+
+          <h3 class="rule-heading">
+
+            <svg class="rule-icon"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+
+              <path d="M9 6h12
+                       M9 12h12
+                       M9 18h12
+                       M3 6h2
+                       M3 12h2
+                       M3 18h2"/>
+
+            </svg>
+
+            2．計算上のルール
+
+          </h3>
+
+          <div class="rule-body">
+
+
+            <!-- 計算の優先順位 -->
+
+            <div class="rule-priority">
+
+              <div class="rule-priority-item">
+
+                <span class="rule-priority-symbol">
+                  ×　÷
+                </span>
+
+                <span class="rule-priority-label">
+                  先に計算
+                </span>
+
+              </div>
+
+              <span class="rule-priority-arrow"
+                    aria-hidden="true">
+                →
+              </span>
+
+              <div class="rule-priority-item">
+
+                <span class="rule-priority-symbol">
+                  ＋　－
+                </span>
+
+                <span class="rule-priority-label">
+                  後に計算
+                </span>
+
+              </div>
+
+            </div>
+
+
+            <ul>
+
+              <li>
+                同じ優先順位の計算は
+                左から順に行います。
               </li>
 
               <li>
-              <strong>「回答をクリア」</strong>を押すと、
-              選択した演算子をすべて未選択の状態に戻せます。
+                割り算は割り切れる組み合わせに
+                してください。
+              </li>
+
+              <li>
+                計算途中で負の数にならないように
+                してください。
               </li>
 
             </ul>
@@ -2071,7 +2599,7 @@
 
 
         <!-- =====================================
-             2. 問題の進め方
+             3. 問題の進め方
              ===================================== -->
 
         <section class="rule-section">
@@ -2088,7 +2616,7 @@
 
             </svg>
 
-            2．問題の進め方
+            3．問題の進め方
 
           </h3>
 
@@ -2097,12 +2625,14 @@
             <ul>
 
               <li>
-                すべて未選択の場合は、スキップできます。
+                すべて未選択の場合は、
+                スキップできます。
               </li>
 
               <li>
                 スキップする場合や、
-                一部だけ選択して進む場合は確認画面が表示されます。
+                一部だけ選択して進む場合は
+                確認画面が表示されます。
               </li>
 
               <li>
@@ -2117,7 +2647,7 @@
 
 
         <!-- =====================================
-             3. 時間制限について
+             4. 時間制限について
              ===================================== -->
 
         <section class="rule-section">
@@ -2133,7 +2663,7 @@
 
             </svg>
 
-            3．時間制限について
+            4．時間制限について
 
           </h3>
 
@@ -2147,7 +2677,8 @@
 
               <li>
                 制限時間に達すると、
-                その時点の問題の回答が確定され、課題が終了します。
+                その時点の問題の回答が確定され、
+                課題が終了します。
               </li>
 
               <li>
@@ -2179,7 +2710,19 @@
 
     `,
 
-    choices: ["教示文を確認する →"],
+
+    // =====================================================
+    // 次のページへ進むボタン
+    // =====================================================
+
+    choices: [
+      "教示文を確認する →"
+    ],
+
+
+    // =====================================================
+    // データの記録
+    // =====================================================
 
     data: {
 
@@ -2190,7 +2733,9 @@
     },
 
 
+    // =====================================================
     // ルール確認ページの表示時
+    // =====================================================
 
     on_load: function () {
 
@@ -2205,7 +2750,9 @@
     },
 
 
+    // =====================================================
     // ルール確認ページの終了時
+    // =====================================================
 
     on_finish: function () {
 
@@ -2221,7 +2768,7 @@
 
   };
 
-
+  
 
   // =========================================================
   // 11. 3ページ目：別ファイルから教示文を表示
