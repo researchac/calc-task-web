@@ -392,13 +392,18 @@
 
       .calc-clear-area {
         display: flex;
-        justify-content: center;
-        margin: 14px 0 8px;
+        justify-content: flex-end;
+        align-items: center;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 620px;
+        margin: 24px auto 0;
+        padding: 0 8px;
       }
 
       .calc-clear-button {
-        min-height: 40px;
-        padding: 8px 20px;
+        min-height: 44px;
+        padding: 8px 16px;
         border: 1px solid #b8c3cd;
         border-radius: 6px;
         background: #ffffff;
@@ -406,6 +411,7 @@
         font-size: 14px;
         font-weight: 500;
         font-family: inherit;
+        white-space: nowrap;
         cursor: pointer;
         transition: background-color 0.15s ease;
       }
@@ -429,6 +435,33 @@
         border-color: #dddddd;
         color: #aaaaaa;
         cursor: default;
+      }
+
+      /* クリアボタンと数式の間隔 */
+
+      #display_stage .calc-clear-area + .calc-equation {
+        margin-top: 14px;
+      }
+
+      /* スマートフォン対応 */
+
+      @media screen and (max-width: 600px) {
+
+        .calc-clear-area {
+          margin-top: 18px;
+          padding: 0 4px;
+        }
+
+        .calc-clear-button {
+          min-height: 44px;
+          padding: 8px 12px;
+          font-size: 13px;
+        }
+
+        #display_stage .calc-clear-area + .calc-equation {
+          margin-top: 12px;
+        }
+
       }
 
       /* =========================================
@@ -1336,16 +1369,16 @@
     clearArea.appendChild(clearButton);
 
 
-    // 演算子一覧の下にボタンを配置
+    // 数式の右上にクリアボタンを配置
 
-    var operatorList = form.querySelector(
-      ".calc-operator-list"
+    var clearEquation = form.querySelector(
+      ".calc-equation"
     );
 
-    if (operatorList) {
+    if (clearEquation) {
 
-      operatorList.insertAdjacentElement(
-        "afterend",
+      clearEquation.insertAdjacentElement(
+        "beforebegin",
         clearArea
       );
 
